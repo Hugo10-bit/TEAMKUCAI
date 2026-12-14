@@ -122,7 +122,7 @@
                 @csrf
                 <div class="field">
                     <label for="email">Email atau Nomor WhatsApp Admin</label>
-                    <input id="email" type="text" name="email" value="{{ old('email') }}" required autofocus placeholder="owner@teamkucai.com">
+                    <input id="email" type="text" name="email" value="{{ old('email') }}" required autofocus placeholder="gtkucai@gmail.com">
                 </div>
                 <div class="field">
                     <label for="password">Kata Sandi</label>

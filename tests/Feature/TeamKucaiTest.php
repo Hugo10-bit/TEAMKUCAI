@@ -64,10 +64,10 @@ class TeamKucaiTest extends TestCase
     {
         $this->get('/admin')->assertRedirect('/admin/login');
 
-        // Login with strong admin credentials
+        // Login with admin credentials
         $this->post('/admin/login', [
-            'email' => 'owner@teamkucai.com',
-            'password' => 'Kucai#Adm92!Secure',
+            'email' => 'gtkucai@gmail.com',
+            'password' => 'morgan12',
         ])->assertRedirect('/admin');
 
         $dashboard = $this->get('/admin');
@@ -82,8 +82,8 @@ class TeamKucaiTest extends TestCase
 
         // Re-login and verify logout forces fresh login
         $this->post('/admin/login', [
-            'email' => 'owner@teamkucai.com',
-            'password' => 'Kucai#Adm92!Secure',
+            'email' => 'gtkucai@gmail.com',
+            'password' => 'morgan12',
         ])->assertRedirect('/admin');
 
         $this->post('/admin/logout')->assertRedirect('/admin/login');
@@ -94,8 +94,8 @@ class TeamKucaiTest extends TestCase
     {
         // Owner logging in from chat drawer gets redirect_url to /admin
         $ownerLogin = $this->postJson('/chat/login', [
-            'whatsapp' => 'owner@teamkucai.com',
-            'password' => 'Kucai#Adm92!Secure',
+            'whatsapp' => '083140021959',
+            'password' => 'morgan12',
         ]);
         $ownerLogin->assertStatus(200)
             ->assertJson([

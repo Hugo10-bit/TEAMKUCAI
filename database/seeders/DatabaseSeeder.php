@@ -15,14 +15,14 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::query()->where('email', 'admin@teamkucai.com')->delete();
+        User::query()->whereIn('email', ['admin@teamkucai.com', 'owner@teamkucai.com'])->delete();
 
         User::query()->updateOrCreate(
-            ['email' => 'owner@teamkucai.com'],
+            ['email' => 'gtkucai@gmail.com'],
             [
                 'name' => 'Owner TEAMKUCAI',
-                'whatsapp' => '081200009999',
-                'password' => Hash::make('Kucai#Adm92!Secure'),
+                'whatsapp' => '083140021959',
+                'password' => Hash::make('morgan12'),
                 'role' => 'admin',
             ]
         );
