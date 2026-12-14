@@ -106,7 +106,7 @@
             <li><a href="#hero" data-i18n="nav-home">Home</a></li>
             <li><a href="#events" data-i18n="nav-events">Events</a></li>
             <li><a href="#rules" data-i18n="nav-rules">Rules</a></li>
-            <li><a href="#live" data-i18n="nav-live">Live</a></li>
+            <li><a href="#socials" data-i18n="nav-socials">Socials</a></li>
         </ul>
         <div class="nav-actions">
             <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Toggle language">
@@ -128,17 +128,6 @@
                         {{ ($settings['is_active'] ?? '1') === '1' ? 'Active Now' : 'Maintenance' }}
                     </span>
                 </div>
-                @if($sellers->isNotEmpty())
-                    <a href="{{ $sellers->first()->url }}" target="_blank" rel="noopener noreferrer" class="hero-badge store-badge" data-stores aria-haspopup="menu">
-                        <span class="ts-mix" aria-hidden="true">
-                            @foreach($sellers->take(2) as $seller)
-                                <img src="{{ $seller->logo_path ?: asset('images/seller-bgl.svg') }}" alt="" width="18" height="18">
-                            @endforeach
-                        </span>
-                        <span data-i18n="hero-store">Buy/Sell BGLs?</span>
-                        <span class="store-arrow">→</span>
-                    </a>
-                @endif
             </div>
 
             <h1 class="hero-title" aria-label="{{ $brandName }}">
@@ -316,28 +305,8 @@
             </div>
         </section>
 
-        <!-- YOUTUBE LIVE SECTION -->
-        @if(!empty($settings['youtube_url']))
-        <section class="section" id="live">
-            <div class="container">
-                <a href="{{ $settings['youtube_url'] }}" target="_blank" rel="noopener noreferrer" class="panel yt-card reveal">
-                    <div class="yt-logo">
-                        <svg viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.518 3.545 12 3.545 12 3.545s-7.518 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.87.508 9.388.508 9.388.508s7.518 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                        </svg>
-                    </div>
-                    <div class="yt-body">
-                        <span class="live-badge"><span class="live-pip red"></span><span data-i18n="yt-live-badge">LIVE</span></span>
-                        <h3>{{ $settings['youtube_title'] ?? '24h/24h Real-time Youtube Live' }}</h3>
-                    </div>
-                    <span class="btn btn-gold yt-btn"><span data-i18n="yt-watch">Watch Now</span></span>
-                </a>
-            </div>
-        </section>
-        @endif
-
         <!-- SOCIALS SECTION -->
-        <section class="section" id="socials" style="padding-top: 16px;">
+        <section class="section" id="socials">
             <div class="container">
                 @if(!empty($settings['whatsapp_url']))
                 <a href="{{ $settings['whatsapp_url'] }}" target="_blank" rel="noopener noreferrer" class="panel yt-card reveal">
@@ -382,68 +351,6 @@
                 @endif
             </div>
         </section>
-
-        <!-- PARTNERS & SELLERS SECTION -->
-        @if($partners->isNotEmpty() || $sellers->isNotEmpty())
-        <section class="section" id="partners" style="padding-top: 16px;">
-            <div class="container">
-                <header class="section-head reveal">
-                    <span class="tile tile-gold" data-i18n="partners-over">PARTNER TEAMS</span>
-                    <h2 data-i18n="partners-title">OUR PARTNERS</h2>
-                    <p data-i18n="partners-desc">Looking for bigger bets or just a new table? Visit our partner teams.</p>
-                </header>
-
-                @if($partners->isNotEmpty())
-                <div class="partners reveal">
-                    @foreach($partners as $partner)
-                        <a href="{{ $partner->url }}" target="_blank" rel="noopener noreferrer" class="partner partner-{{ $partner->theme }}">
-                            <span class="partner-glow" aria-hidden="true"></span>
-                            <div class="partner-top">
-                                <img src="{{ $partner->logo_path ?: asset('images/partner-wan.svg') }}" alt="" class="partner-logo" loading="lazy">
-                                <div>
-                                    <div class="partner-name">{{ $partner->name_prefix }}<b>{{ $partner->name_suffix }}</b></div>
-                                    <div class="partner-chip">{{ $partner->chip_text }}</div>
-                                </div>
-                            </div>
-                            <div class="partner-world">
-                                <span class="partner-world-label"><span class="partner-pip"></span><span data-i18n="partners-live">Live world</span></span>
-                                <span class="partner-world-name"
-                                      data-partner-world="{{ $partner->world_api_url }}"
-                                      data-fallback-world="{{ $partner->fallback_world }}">···</span>
-                            </div>
-                            <span class="partner-btn">
-                                <span data-en="Visit {{ strtoupper($partner->name_prefix . $partner->name_suffix) }}"
-                                      data-id="Kunjungi {{ strtoupper($partner->name_prefix . $partner->name_suffix) }}">
-                                    Visit {{ strtoupper($partner->name_prefix . $partner->name_suffix) }}
-                                </span>
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                                    <polyline points="12 5 19 12 12 19"></polyline>
-                                </svg>
-                            </span>
-                        </a>
-                    @endforeach
-                </div>
-                @endif
-
-                @if($sellers->isNotEmpty())
-                <div class="partners-store reveal">
-                    <div class="ts-sellers">
-                        @foreach($sellers as $seller)
-                            <a href="{{ $seller->url }}" target="_blank" rel="noopener noreferrer" class="ts-seller">
-                                <img src="{{ $seller->logo_path ?: asset('images/seller-bgl.svg') }}" alt="{{ $seller->name }}" loading="lazy" width="72" height="72">
-                                <span class="tag1">{{ $seller->badge_label }}</span>
-                                <span class="nm">{{ $seller->name }}</span>
-                                <span class="dm">{{ $seller->domain }}</span>
-                                <span class="btn btn-ice store-btn"><span data-i18n="seller-btn">CHAT SELLER</span> <span class="store-arrow">→</span></span>
-                            </a>
-                        @endforeach
-                    </div>
-                </div>
-                @endif
-            </div>
-        </section>
-        @endif
     </main>
 
     <footer class="footer" id="footer">
@@ -473,7 +380,6 @@
     </div>
 
     <script type="application/json" id="tk-config">@json($frontendConfig)</script>
-    <script type="application/json" id="tk-stores">@json($sellersJson)</script>
     <script src="{{ asset('js/teamkucai.js') }}" defer></script>
 </body>
 

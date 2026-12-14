@@ -30,8 +30,11 @@ class TeamKucaiTest extends TestCase
         $response->assertSee('BEJE CANE');
         $response->assertSee('Hit Cane Different Place');
         $response->assertSee('Max Gems 11');
-        $response->assertSee('OUR PARTNERS');
-        $response->assertSee('BGL Store');
+        $response->assertSee('GRUP WA KUCAI');
+        $response->assertSee('@TEAMKUCAI');
+        $response->assertDontSee('OUR PARTNERS');
+        $response->assertDontSee('BGL Store');
+        $response->assertDontSee('Youtube Live');
     }
 
     public function test_live_world_api_endpoints_return_expected_data(): void

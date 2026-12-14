@@ -225,15 +225,9 @@
                                 <input name="whatsapp_url" value="{{ $settings['whatsapp_url'] ?? '' }}">
                             </div>
                             <div class="adm-field">
-                                <label>YouTube Live URL</label>
-                                <input name="youtube_url" value="{{ $settings['youtube_url'] ?? '' }}">
+                                <label>Grup WA Kucai URL</label>
+                                <input name="wa_group_url" value="{{ $settings['wa_group_url'] ?? '' }}">
                             </div>
-                            <div class="adm-field">
-                                <label>YouTube Card Title</label>
-                                <input name="youtube_title" value="{{ $settings['youtube_title'] ?? '' }}">
-                            </div>
-                        </div>
-                        <div class="adm-row">
                             <div class="adm-field">
                                 <label>TikTok URL</label>
                                 <input name="tiktok_url" value="{{ $settings['tiktok_url'] ?? '' }}">
@@ -242,10 +236,8 @@
                                 <label>TikTok Handle</label>
                                 <input name="tiktok_handle" value="{{ $settings['tiktok_handle'] ?? '' }}">
                             </div>
-                            <div class="adm-field">
-                                <label>Grup WA Kucai URL</label>
-                                <input name="wa_group_url" value="{{ $settings['wa_group_url'] ?? '' }}">
-                            </div>
+                        </div>
+                        <div class="adm-row">
                             <div class="adm-field">
                                 <label>Claim Hashtags</label>
                                 <input name="claim_hashtags" value="{{ $settings['claim_hashtags'] ?? '' }}">
@@ -355,76 +347,6 @@
                             </div>
                         </div>
                         <button type="submit" class="btn btn-ice btn-sm">+ Tambah Aturan</button>
-                    </form>
-                </section>
-
-                <!-- 5. PARTNERS & SELLERS -->
-                <section class="panel adm-card">
-                    <h2>5. Partner Teams</h2>
-                    <div class="adm-list">
-                        @foreach($partners as $partner)
-                            <div class="adm-item">
-                                <div>
-                                    <strong>{{ $partner->name_prefix }}{{ $partner->name_suffix }}</strong>
-                                    <div class="adm-item-meta">{{ $partner->chip_text }} • {{ $partner->url }}</div>
-                                </div>
-                                <form method="POST" action="{{ route('admin.partners.destroy', $partner) }}">
-                                    @csrf @method('DELETE')
-                                    <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
-                                </form>
-                            </div>
-                        @endforeach
-                    </div>
-                    <form method="POST" action="{{ route('admin.partners.store') }}">
-                        @csrf
-                        <div class="adm-row">
-                            <div class="adm-field"><label>Prefix</label><input name="name_prefix" value="TEAM" required></div>
-                            <div class="adm-field"><label>Suffix</label><input name="name_suffix" placeholder="PRO" required></div>
-                            <div class="adm-field"><label>Chip Info</label><input name="chip_text" placeholder="BJ MIN 10DL [5% TAX]" required></div>
-                            <div class="adm-field">
-                                <label>Tema Kartu</label>
-                                <select name="theme">
-                                    <option value="wan">Merah (WAN)</option>
-                                    <option value="sena">Pink (SENA)</option>
-                                    <option value="htw">Emas (HTW)</option>
-                                    <option value="sef">Biru Es (SEF)</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="adm-row">
-                            <div class="adm-field"><label>Website URL</label><input name="url" placeholder="https://..." required></div>
-                            <div class="adm-field"><label>Live World API URL (Opsional)</label><input name="world_api_url" placeholder="https://.../api/world/name"></div>
-                            <div class="adm-field"><label>Fallback World</label><input name="fallback_world" placeholder="WORLD1"></div>
-                        </div>
-                        <button type="submit" class="btn btn-ice btn-sm">+ Tambah Partner</button>
-                    </form>
-                </section>
-
-                <section class="panel adm-card">
-                    <h2>6. Trusted BGL Sellers</h2>
-                    <div class="adm-list">
-                        @foreach($sellers as $seller)
-                            <div class="adm-item">
-                                <div>
-                                    <strong>{{ $seller->name }} ({{ $seller->badge_label }})</strong>
-                                    <div class="adm-item-meta">{{ $seller->domain }} • {{ $seller->url }}</div>
-                                </div>
-                                <form method="POST" action="{{ route('admin.sellers.destroy', $seller) }}">
-                                    @csrf @method('DELETE')
-                                    <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
-                                </form>
-                            </div>
-                        @endforeach
-                    </div>
-                    <form method="POST" action="{{ route('admin.sellers.store') }}">
-                        @csrf
-                        <div class="adm-row">
-                            <div class="adm-field"><label>Nama Seller</label><input name="name" placeholder="Kucai BGL" required></div>
-                            <div class="adm-field"><label>Domain / Label</label><input name="domain" placeholder="KUCAIBGL.COM" required></div>
-                            <div class="adm-field"><label>Badge</label><input name="badge_label" value="SELLER 3" required></div>
-                            <div class="adm-field"><label>URL / WhatsApp</label><input name="url" placeholder="https://..." required></div>
-                        </div>
-                        <button type="submit" class="btn btn-ice btn-sm">+ Tambah Seller</button>
                     </form>
                 </section>
             </div>
