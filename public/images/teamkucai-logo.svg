@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b2d82"/>
+      <stop offset="55%" stop-color="#06194d"/>
+      <stop offset="100%" stop-color="#020818"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef9ff"/>
+      <stop offset="45%" stop-color="#86ccff"/>
+      <stop offset="100%" stop-color="#1f6bff"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff0a6"/>
+      <stop offset="55%" stop-color="#ffc53d"/>
+      <stop offset="100%" stop-color="#d48008"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="44" fill="url(#bg)"/>
+  <rect x="8" y="8" width="240" height="240" rx="38" fill="none" stroke="#8fd0ff" stroke-width="5" opacity="0.75"/>
+  <!-- Crown accent -->
+  <polygon points="84,72 100,48 128,64 156,48 172,72" fill="url(#gold)" stroke="#fff4cc" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Crystal Diamond -->
+  <polygon points="128,74 202,126 128,208 54,126" fill="url(#ice)" stroke="#eef9ff" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="128,74 166,126 128,208 90,126" fill="#ffffff" opacity="0.22"/>
+  <polyline points="54,126 202,126" stroke="#eef9ff" stroke-width="3" opacity="0.7"/>
+  <!-- Bold K monogram -->
+  <text x="128" y="156" text-anchor="middle" font-family="'Arial Black', Impact, sans-serif" font-size="78" font-weight="900" fill="#04123a" stroke="#eef9ff" stroke-width="4" paint-order="stroke">K</text>
+</svg>

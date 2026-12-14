@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="{{ $brandName }} — Since {{ $settings['since_year'] ?? '2025' }}">
+    <meta name="keywords" content="{{ $brandName }}, BJ, QQ, CSN, Blackjack, Growtopia, Trusted Team">
+    <meta name="author" content="{{ $brandName }}">
+    <meta name="theme-color" content="#020a24">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/teamkucai-logo.svg') }}">
+    <title>{{ $brandName }} — Since {{ $settings['since_year'] ?? '2025' }}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&family=Silkscreen&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/teamkucai.css') }}">
+</head>
+
+<body>
+    <!-- SVG sprite: ice cube, diamond lock, pixel pillar -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="i-cube" viewBox="0 0 100 100">
+                <polygon points="50,6 90,28 50,50 10,28" fill="rgba(205,238,255,.55)" />
+                <polygon points="10,28 50,50 50,94 10,72" fill="rgba(70,150,255,.45)" />
+                <polygon points="90,28 50,50 50,94 90,72" fill="rgba(25,85,215,.55)" />
+                <g stroke="rgba(225,245,255,.55)" stroke-width="1.2" fill="none">
+                    <path d="M30 17 L70 39 M70 17 L30 39 M30 39 V83 M70 39 V83 M10 50 L50 72 L90 50" />
+                </g>
+                <polygon points="50,6 90,28 90,72 50,94 10,72 10,28" fill="none" stroke="#cfeeff" stroke-width="2.4" stroke-linejoin="round" />
+                <path d="M50 50 V94 M10 28 L50 50 L90 28" stroke="#cfeeff" stroke-width="1.6" fill="none" />
+                <circle cx="34" cy="24" r="3" fill="#fff" opacity=".9" />
+            </symbol>
+            <symbol id="i-dlock" viewBox="0 0 24 24">
+                <polygon points="6,3 18,3 22.5,9 1.5,9" fill="#c4ecff" />
+                <polygon points="1.5,9 22.5,9 12,22.5" fill="#3e9cff" />
+                <path d="M6 3 L9 9 L12 3 L15 9 L18 3 M9 9 L12 22.5 L15 9" stroke="rgba(255,255,255,.65)" stroke-width=".8" fill="none" />
+                <polygon points="6,3 18,3 22.5,9 12,22.5 1.5,9" fill="none" stroke="#eaf8ff" stroke-width="1.1" stroke-linejoin="round" />
+                <circle cx="12" cy="11.6" r="2" fill="#0b2c7a" />
+                <rect x="11.15" y="12.4" width="1.7" height="4" rx=".5" fill="#0b2c7a" />
+            </symbol>
+            <symbol id="i-pillar" viewBox="0 0 32 58">
+                <rect x="7" y="0" width="6" height="11" fill="#e3a52a" />
+                <rect x="8" y="0" width="4" height="10" fill="#3f8ff5" />
+                <rect x="19" y="0" width="6" height="11" fill="#e3a52a" />
+                <rect x="20" y="0" width="4" height="10" fill="#3f8ff5" />
+                <rect x="11" y="8" width="10" height="3" fill="#e3a52a" />
+                <rect x="14" y="9" width="4" height="2" fill="#8a4b10" />
+                <rect x="15" y="10" width="2" height="1" fill="#ffd34d" />
+                <rect x="13" y="11" width="6" height="2" fill="#ffc53d" />
+                <rect x="8" y="13" width="16" height="2" fill="#ffc53d" />
+                <rect x="10" y="15" width="12" height="2" fill="#ffb21f" />
+                <rect x="11" y="17" width="10" height="2" fill="#ffb21f" />
+                <rect x="10" y="19" width="4" height="2" fill="#e8960f" />
+                <rect x="18" y="19" width="4" height="2" fill="#e8960f" />
+                <rect x="9" y="21" width="3" height="1" fill="#8a4b10" />
+                <rect x="20" y="21" width="3" height="1" fill="#8a4b10" />
+                <rect x="15" y="14" width="2" height="2" fill="#4fe3c8" />
+                <rect x="8" y="13" width="16" height="1" fill="#ffe28a" />
+                <rect x="0" y="23" width="32" height="4" fill="#8fd0ff" />
+                <rect x="0" y="23" width="32" height="1" fill="#d9f2ff" />
+                <rect x="0" y="27" width="32" height="2" fill="#2a6fd6" />
+                <rect x="3" y="29" width="26" height="19" fill="#3b8cf0" />
+                <rect x="3" y="29" width="4" height="19" fill="#86ccff" />
+                <rect x="25" y="29" width="4" height="19" fill="#1d58c0" />
+                <rect x="2" y="32" width="28" height="3" fill="#5aa8ff" />
+                <rect x="2" y="32" width="28" height="1" fill="#b8e4ff" />
+                <rect x="8" y="37" width="4" height="9" fill="#0d2f80" />
+                <rect x="14" y="37" width="4" height="9" fill="#0d2f80" />
+                <rect x="20" y="37" width="4" height="9" fill="#0d2f80" />
+                <rect x="8" y="37" width="1" height="9" fill="#5aa8ff" />
+                <rect x="14" y="37" width="1" height="9" fill="#5aa8ff" />
+                <rect x="20" y="37" width="1" height="9" fill="#5aa8ff" />
+                <rect x="0" y="48" width="32" height="4" fill="#8fd0ff" />
+                <rect x="0" y="48" width="32" height="1" fill="#d9f2ff" />
+                <rect x="0" y="52" width="32" height="6" fill="#2a6fd6" />
+                <rect x="0" y="56" width="32" height="2" fill="#173f9e" />
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- Ambient background -->
+    <div class="sky" aria-hidden="true">
+        <div class="stars s1"></div>
+        <div class="stars s2"></div>
+        <div class="beams"></div>
+        <svg class="cube c1"><use href="#i-cube" /></svg>
+        <svg class="cube c2"><use href="#i-cube" /></svg>
+        <svg class="cube c3"><use href="#i-cube" /></svg>
+        <svg class="cube c4"><use href="#i-cube" /></svg>
+        <svg class="cube c5"><use href="#i-cube" /></svg>
+        <svg class="cube c6"><use href="#i-cube" /></svg>
+        <div class="floor"></div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <a href="#hero" class="nav-logo" aria-label="{{ $brandName }} home">
+            <img src="{{ asset('images/teamkucai-logo.svg') }}" alt="" class="nav-logo-img">
+            <span>{{ $settings['brand_prefix'] ?? 'TEAM' }}<b>{{ $settings['brand_suffix'] ?? 'KUCAI' }}</b></span>
+        </a>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#hero" data-i18n="nav-home">Home</a></li>
+            <li><a href="#events" data-i18n="nav-events">Events</a></li>
+            <li><a href="#rules" data-i18n="nav-rules">Rules</a></li>
+            <li><a href="#live" data-i18n="nav-live">Live</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Toggle language">
+                <span class="lang-text">EN</span>
+            </button>
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero" id="hero">
+            <div class="hero-badges">
+                <div class="hero-badge">
+                    <span class="dot {{ ($settings['is_active'] ?? '1') === '1' ? '' : 'offline' }}"></span>
+                    <span data-i18n="{{ ($settings['is_active'] ?? '1') === '1' ? 'hero-active' : 'hero-offline' }}">
+                        {{ ($settings['is_active'] ?? '1') === '1' ? 'Active Now' : 'Maintenance' }}
+                    </span>
+                </div>
+                @if($sellers->isNotEmpty())
+                    <a href="{{ $sellers->first()->url }}" target="_blank" rel="noopener noreferrer" class="hero-badge store-badge" data-stores aria-haspopup="menu">
+                        <span class="ts-mix" aria-hidden="true">
+                            @foreach($sellers->take(2) as $seller)
+                                <img src="{{ $seller->logo_path ?: asset('images/seller-bgl.svg') }}" alt="" width="18" height="18">
+                            @endforeach
+                        </span>
+                        <span data-i18n="hero-store">Buy/Sell BGLs?</span>
+                        <span class="store-arrow">→</span>
+                    </a>
+                @endif
+            </div>
+
+            <h1 class="hero-title" aria-label="{{ $brandName }}">
+                <span class="metal-wrap metal-sm" data-text="{{ $settings['brand_prefix'] ?? 'TEAM' }}"><span class="metal">{{ $settings['brand_prefix'] ?? 'TEAM' }}</span></span>
+                <span class="metal-wrap metal-lg" data-text="{{ $settings['brand_suffix'] ?? 'KUCAI' }}"><span class="metal">{{ $settings['brand_suffix'] ?? 'KUCAI' }}</span></span>
+            </h1>
+            <p class="hero-sub" data-i18n="hero-sub">Since {{ $settings['since_year'] ?? '2025' }}.</p>
+
+            <div class="world-block">
+                <div class="world-label">
+                    <span class="tile" data-i18n="world-label">CURRENT WORLD</span>
+                </div>
+
+                <div class="world-stage">
+                    <svg class="pillar pillar-l" aria-hidden="true"><use href="#i-pillar" /></svg>
+
+                    <div class="world-panel" id="world-display">
+                        <div class="world-name" id="world-name">{{ strtoupper($settings['world_name'] ?? 'KUCAIGOW1') }}</div>
+                        <div class="world-meta">
+                            <span class="world-updated" id="world-updated" data-timestamp="{{ $settings['world_updated_at'] ?? now()->timestamp }}"></span>
+                        </div>
+                        <div class="world-actions">
+                            <div class="players-chip" id="world-players">
+                                <span class="live-pip"></span>
+                                <span id="player-count">{{ $settings['players_online'] ?? '0' }}</span>
+                                <span data-i18n="players-online">Players Online</span>
+                            </div>
+                            <button class="btn btn-ice copy-btn" id="copy-world-btn" type="button" aria-label="Copy world name to clipboard">
+                                <span class="copy-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" />
+                                        <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                                    </svg>
+                                </span>
+                                <span class="copy-label" data-i18n="copy-label">Copy World Name</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <svg class="pillar pillar-r" aria-hidden="true"><use href="#i-pillar" /></svg>
+                </div>
+
+                <p class="terms-line">
+                    @foreach($terms as $index => $term)
+                        <span>{{ trim($term) }}</span>
+                        @if(!$loop->last)
+                            <svg class="ico" aria-hidden="true"><use href="#i-dlock" /></svg>
+                        @endif
+                    @endforeach
+                </p>
+            </div>
+
+            <div class="hero-cta">
+                <a href="#rules" class="btn btn-gold" data-i18n="btn-rules">View Rules</a>
+                @if(!empty($settings['whatsapp_url']))
+                    <a href="{{ $settings['whatsapp_url'] }}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">WhatsApp Channel</a>
+                @endif
+            </div>
+        </section>
+
+        <!-- EVENTS SECTION -->
+        @if($events->isNotEmpty())
+        <section class="section" id="events">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="tile tile-event" data-i18n="events-badge">SPECIAL EVENT</span>
+                    <h2 data-i18n="events-title">Current Events</h2>
+                    <p data-i18n="events-desc">Join our latest events and win big rewards!</p>
+                </header>
+
+                <div class="panel event-card ts-events reveal" id="events-carousel">
+                    <div class="events-progress" aria-hidden="true"></div>
+                    <div class="events-track" id="events-track">
+                        @foreach($events as $idx => $event)
+                            <div class="event-slide {{ $idx === 0 ? 'active' : '' }}" data-game="{{ $event->category }}">
+                                <img src="{{ $event->image_path }}" alt="{{ $event->title }}" class="event-img">
+                            </div>
+                        @endforeach
+                    </div>
+                    <div class="events-controls">
+                        <div class="events-tabs">
+                            <button class="event-tab active" type="button" data-filter="all" data-i18n="events-all">All</button>
+                            @foreach($eventCategories as $catSlug => $catLabel)
+                                <button class="event-tab" type="button" data-filter="{{ $catSlug }}">{{ $catLabel }}</button>
+                            @endforeach
+                        </div>
+                        <div class="events-nav">
+                            <div class="events-counter">
+                                <span id="event-current">01</span> / <span id="event-total">{{ str_pad($events->count(), 2, '0', STR_PAD_LEFT) }}</span>
+                            </div>
+                            <div class="events-nav-buttons">
+                                <button class="event-nav-btn" type="button" id="event-prev" aria-label="Previous event">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                                </button>
+                                <button class="event-nav-btn event-pause-btn" type="button" id="event-pause" aria-label="Pause autoplay">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" class="pause-icon"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                                    <svg viewBox="0 0 24 24" fill="currentColor" class="play-icon" style="display:none"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                </button>
+                                <button class="event-nav-btn" type="button" id="event-next" aria-label="Next event">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="event-claim-wrap">
+                        <button class="btn btn-ice claim-btn" id="btn-claim-info" type="button">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="16" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                            </svg>
+                            <span data-i18n="btn-claim-info">How to claim your event winnings?</span>
+                        </button>
+
+                        <div id="claim-info-content" class="claim-box">
+                            <div class="event-info" data-i18n="event-info"></div>
+                            <ol>
+                                <li data-i18n="cstep-1"></li>
+                                <li data-i18n="cstep-2"></li>
+                                <li data-i18n="cstep-3"></li>
+                                <li data-i18n="cstep-4"></li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        @endif
+
+        <!-- GAME RULES SECTION -->
+        <section class="section" id="rules">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="tile" data-i18n="rules-overline">Fair Play</span>
+                    <h2 data-i18n="rules-title">Game Rules</h2>
+                    <p data-i18n="rules-desc">Clear, transparent rules to ensure every game is fair for all players.</p>
+                </header>
+
+                <div class="rules-grid">
+                    @foreach($groupedRules as $gameName => $rules)
+                        @php $firstRule = $rules->first(); @endphp
+                        <article class="panel rule-card reveal">
+                            <div class="rule-head">
+                                <div class="rule-icon">{{ $firstRule->game_icon }}</div>
+                                <h3>{{ $gameName }}</h3>
+                                <span class="tile tile-sm">{{ $firstRule->game_badge }}</span>
+                            </div>
+                            <ul class="rule-list">
+                                @foreach($rules as $rule)
+                                    <li>
+                                        <span data-en="{{ $rule->label_en }}" data-id="{{ $rule->label_id }}">{{ $rule->label_en }}</span>
+                                        <span class="rr {{ $rule->outcome_type === 'info' ? 'info' : ($rule->outcome_type === 'pos' ? 'pos' : '') }}"
+                                              data-en="{{ $rule->outcome_en }}" data-id="{{ $rule->outcome_id }}">
+                                            {{ $rule->outcome_en }}
+                                        </span>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </article>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+
+        <!-- YOUTUBE LIVE SECTION -->
+        @if(!empty($settings['youtube_url']))
+        <section class="section" id="live">
+            <div class="container">
+                <a href="{{ $settings['youtube_url'] }}" target="_blank" rel="noopener noreferrer" class="panel yt-card reveal">
+                    <div class="yt-logo">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.518 3.545 12 3.545 12 3.545s-7.518 0-9.388.508a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.87.508 9.388.508 9.388.508s7.518 0 9.388-.508a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                        </svg>
+                    </div>
+                    <div class="yt-body">
+                        <span class="live-badge"><span class="live-pip red"></span><span data-i18n="yt-live-badge">LIVE</span></span>
+                        <h3>{{ $settings['youtube_title'] ?? '24h/24h Real-time Youtube Live' }}</h3>
+                    </div>
+                    <span class="btn btn-gold yt-btn"><span data-i18n="yt-watch">Watch Now</span></span>
+                </a>
+            </div>
+        </section>
+        @endif
+
+        <!-- SOCIALS SECTION -->
+        <section class="section" id="socials" style="padding-top: 16px;">
+            <div class="container">
+                @if(!empty($settings['whatsapp_url']))
+                <a href="{{ $settings['whatsapp_url'] }}" target="_blank" rel="noopener noreferrer" class="panel yt-card reveal">
+                    <div class="yt-logo wa">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.8 5.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.81 11.81 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413Z" />
+                        </svg>
+                    </div>
+                    <div class="yt-body">
+                        <h3 data-i18n="wa-title">Join our WhatsApp Channel</h3>
+                    </div>
+                    <span class="btn btn-whatsapp" data-i18n="wa-btn">Join Channel</span>
+                </a>
+                @endif
+
+                @if(!empty($settings['tiktok_url']))
+                <a href="{{ $settings['tiktok_url'] }}" target="_blank" rel="noopener noreferrer" class="panel yt-card reveal">
+                    <div class="yt-logo tt">
+                        <svg viewBox="0 0 24 24" fill="#fff">
+                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 15.68a6.34 6.34 0 0 0 6.27 6.36 6.33 6.33 0 0 0 6.25-6.36V7.91a8.3 8.3 0 0 0 3.12 1.34V5.84a5.21 5.21 0 0 1-1.05-.15z" />
+                        </svg>
+                    </div>
+                    <div class="yt-body">
+                        <h3>Follow {{ $settings['tiktok_handle'] ?? '@teamkucai.official' }}</h3>
+                    </div>
+                    <span class="btn btn-tt" data-i18n="tt-btn">Follow</span>
+                </a>
+                @endif
+
+                @if(!empty($settings['discord_url']))
+                <a href="{{ $settings['discord_url'] }}" target="_blank" rel="noopener noreferrer" class="panel yt-card reveal">
+                    <div class="yt-logo dc">
+                        <svg viewBox="0 0 24 24" fill="#fff">
+                            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+                        </svg>
+                    </div>
+                    <div class="yt-body">
+                        <h3 data-i18n="dc-title">Join our Proxy Discord</h3>
+                    </div>
+                    <span class="btn btn-dc" data-i18n="dc-btn">Join</span>
+                </a>
+                @endif
+            </div>
+        </section>
+
+        <!-- PARTNERS & SELLERS SECTION -->
+        @if($partners->isNotEmpty() || $sellers->isNotEmpty())
+        <section class="section" id="partners" style="padding-top: 16px;">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="tile tile-gold" data-i18n="partners-over">PARTNER TEAMS</span>
+                    <h2 data-i18n="partners-title">OUR PARTNERS</h2>
+                    <p data-i18n="partners-desc">Looking for bigger bets or just a new table? Visit our partner teams.</p>
+                </header>
+
+                @if($partners->isNotEmpty())
+                <div class="partners reveal">
+                    @foreach($partners as $partner)
+                        <a href="{{ $partner->url }}" target="_blank" rel="noopener noreferrer" class="partner partner-{{ $partner->theme }}">
+                            <span class="partner-glow" aria-hidden="true"></span>
+                            <div class="partner-top">
+                                <img src="{{ $partner->logo_path ?: asset('images/partner-wan.svg') }}" alt="" class="partner-logo" loading="lazy">
+                                <div>
+                                    <div class="partner-name">{{ $partner->name_prefix }}<b>{{ $partner->name_suffix }}</b></div>
+                                    <div class="partner-chip">{{ $partner->chip_text }}</div>
+                                </div>
+                            </div>
+                            <div class="partner-world">
+                                <span class="partner-world-label"><span class="partner-pip"></span><span data-i18n="partners-live">Live world</span></span>
+                                <span class="partner-world-name"
+                                      data-partner-world="{{ $partner->world_api_url }}"
+                                      data-fallback-world="{{ $partner->fallback_world }}">···</span>
+                            </div>
+                            <span class="partner-btn">
+                                <span data-en="Visit {{ strtoupper($partner->name_prefix . $partner->name_suffix) }}"
+                                      data-id="Kunjungi {{ strtoupper($partner->name_prefix . $partner->name_suffix) }}">
+                                    Visit {{ strtoupper($partner->name_prefix . $partner->name_suffix) }}
+                                </span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </span>
+                        </a>
+                    @endforeach
+                </div>
+                @endif
+
+                @if($sellers->isNotEmpty())
+                <div class="partners-store reveal">
+                    <div class="ts-sellers">
+                        @foreach($sellers as $seller)
+                            <a href="{{ $seller->url }}" target="_blank" rel="noopener noreferrer" class="ts-seller">
+                                <img src="{{ $seller->logo_path ?: asset('images/seller-bgl.svg') }}" alt="{{ $seller->name }}" loading="lazy" width="72" height="72">
+                                <span class="tag1">{{ $seller->badge_label }}</span>
+                                <span class="nm">{{ $seller->name }}</span>
+                                <span class="dm">{{ $seller->domain }}</span>
+                                <span class="btn btn-ice store-btn"><span data-i18n="seller-btn">CHAT SELLER</span> <span class="store-arrow">→</span></span>
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+                @endif
+            </div>
+        </section>
+        @endif
+    </main>
+
+    <footer class="footer" id="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img src="{{ asset('images/teamkucai-logo.svg') }}" alt="{{ $brandName }} Logo" class="footer-logo">
+                <div>
+                    <div class="footer-name">{{ $settings['brand_prefix'] ?? 'TEAM' }}<b>{{ $settings['brand_suffix'] ?? 'KUCAI' }}</b></div>
+                    <div class="footer-tagline" data-i18n="footer-tagline">Since {{ $settings['since_year'] ?? '2025' }}</div>
+                </div>
+            </div>
+            <div class="footer-disclaimer">
+                <div class="footer-label">DISCLAIMER</div>
+                <p data-i18n="footer-disclaimer">{{ $settings['footer_disclaimer_en'] ?? '' }}</p>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; {{ $settings['since_year'] ?? '2025' }}–{{ date('Y') }} {{ $brandName }}. <span data-i18n="footer-rights">All Rights Reserved.</span></p>
+                <a href="{{ route('admin.dashboard') }}" class="footer-admin-link">ADMIN PANEL</a>
+                <p class="footer-legal" data-i18n="footer-legal"></p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <span class="ti">✓</span>
+        <span class="toast-msg"></span>
+    </div>
+
+    <script type="application/json" id="tk-config">@json($frontendConfig)</script>
+    <script type="application/json" id="tk-stores">@json($sellersJson)</script>
+    <script src="{{ asset('js/teamkucai.js') }}" defer></script>
+</body>
+
+</html>
