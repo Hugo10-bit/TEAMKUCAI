@@ -7,7 +7,7 @@
     <meta name="description" content="{{ $brandName }} — Since {{ $settings['since_year'] ?? '2025' }}">
     <meta name="keywords" content="{{ $brandName }}, BJ, QQ, CSN, Blackjack, Growtopia, Trusted Team">
     <meta name="author" content="{{ $brandName }}">
-    <meta name="theme-color" content="#020a24">
+    <meta name="theme-color" content="#2b1000">
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/teamkucai-logo.svg') }}">
     <title>{{ $brandName }} — Since {{ $settings['since_year'] ?? '2025' }}</title>
 
@@ -22,60 +22,60 @@
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <defs>
             <symbol id="i-cube" viewBox="0 0 100 100">
-                <polygon points="50,6 90,28 50,50 10,28" fill="rgba(205,238,255,.55)" />
-                <polygon points="10,28 50,50 50,94 10,72" fill="rgba(70,150,255,.45)" />
-                <polygon points="90,28 50,50 50,94 90,72" fill="rgba(25,85,215,.55)" />
-                <g stroke="rgba(225,245,255,.55)" stroke-width="1.2" fill="none">
+                <polygon points="50,6 90,28 50,50 10,28" fill="rgba(255,235,140,.65)" />
+                <polygon points="10,28 50,50 50,94 10,72" fill="rgba(245,155,20,.55)" />
+                <polygon points="90,28 50,50 50,94 90,72" fill="rgba(190,82,0,.62)" />
+                <g stroke="rgba(255,240,175,.58)" stroke-width="1.2" fill="none">
                     <path d="M30 17 L70 39 M70 17 L30 39 M30 39 V83 M70 39 V83 M10 50 L50 72 L90 50" />
                 </g>
-                <polygon points="50,6 90,28 90,72 50,94 10,72 10,28" fill="none" stroke="#cfeeff" stroke-width="2.4" stroke-linejoin="round" />
-                <path d="M50 50 V94 M10 28 L50 50 L90 28" stroke="#cfeeff" stroke-width="1.6" fill="none" />
-                <circle cx="34" cy="24" r="3" fill="#fff" opacity=".9" />
+                <polygon points="50,6 90,28 90,72 50,94 10,72 10,28" fill="none" stroke="#ffe799" stroke-width="2.4" stroke-linejoin="round" />
+                <path d="M50 50 V94 M10 28 L50 50 L90 28" stroke="#ffe799" stroke-width="1.6" fill="none" />
+                <circle cx="34" cy="24" r="3" fill="#fff" opacity=".95" />
             </symbol>
             <symbol id="i-dlock" viewBox="0 0 24 24">
-                <polygon points="6,3 18,3 22.5,9 1.5,9" fill="#c4ecff" />
-                <polygon points="1.5,9 22.5,9 12,22.5" fill="#3e9cff" />
-                <path d="M6 3 L9 9 L12 3 L15 9 L18 3 M9 9 L12 22.5 L15 9" stroke="rgba(255,255,255,.65)" stroke-width=".8" fill="none" />
-                <polygon points="6,3 18,3 22.5,9 12,22.5 1.5,9" fill="none" stroke="#eaf8ff" stroke-width="1.1" stroke-linejoin="round" />
-                <circle cx="12" cy="11.6" r="2" fill="#0b2c7a" />
-                <rect x="11.15" y="12.4" width="1.7" height="4" rx=".5" fill="#0b2c7a" />
+                <polygon points="6,3 18,3 22.5,9 1.5,9" fill="#fff0a6" />
+                <polygon points="1.5,9 22.5,9 12,22.5" fill="#f59e0b" />
+                <path d="M6 3 L9 9 L12 3 L15 9 L18 3 M9 9 L12 22.5 L15 9" stroke="rgba(255,255,255,.7)" stroke-width=".8" fill="none" />
+                <polygon points="6,3 18,3 22.5,9 12,22.5 1.5,9" fill="none" stroke="#fff8d6" stroke-width="1.1" stroke-linejoin="round" />
+                <circle cx="12" cy="11.6" r="2" fill="#5c2100" />
+                <rect x="11.15" y="12.4" width="1.7" height="4" rx=".5" fill="#5c2100" />
             </symbol>
             <symbol id="i-pillar" viewBox="0 0 32 58">
-                <rect x="7" y="0" width="6" height="11" fill="#e3a52a" />
-                <rect x="8" y="0" width="4" height="10" fill="#3f8ff5" />
-                <rect x="19" y="0" width="6" height="11" fill="#e3a52a" />
-                <rect x="20" y="0" width="4" height="10" fill="#3f8ff5" />
-                <rect x="11" y="8" width="10" height="3" fill="#e3a52a" />
-                <rect x="14" y="9" width="4" height="2" fill="#8a4b10" />
-                <rect x="15" y="10" width="2" height="1" fill="#ffd34d" />
-                <rect x="13" y="11" width="6" height="2" fill="#ffc53d" />
-                <rect x="8" y="13" width="16" height="2" fill="#ffc53d" />
-                <rect x="10" y="15" width="12" height="2" fill="#ffb21f" />
-                <rect x="11" y="17" width="10" height="2" fill="#ffb21f" />
-                <rect x="10" y="19" width="4" height="2" fill="#e8960f" />
-                <rect x="18" y="19" width="4" height="2" fill="#e8960f" />
-                <rect x="9" y="21" width="3" height="1" fill="#8a4b10" />
-                <rect x="20" y="21" width="3" height="1" fill="#8a4b10" />
-                <rect x="15" y="14" width="2" height="2" fill="#4fe3c8" />
-                <rect x="8" y="13" width="16" height="1" fill="#ffe28a" />
-                <rect x="0" y="23" width="32" height="4" fill="#8fd0ff" />
-                <rect x="0" y="23" width="32" height="1" fill="#d9f2ff" />
-                <rect x="0" y="27" width="32" height="2" fill="#2a6fd6" />
-                <rect x="3" y="29" width="26" height="19" fill="#3b8cf0" />
-                <rect x="3" y="29" width="4" height="19" fill="#86ccff" />
-                <rect x="25" y="29" width="4" height="19" fill="#1d58c0" />
-                <rect x="2" y="32" width="28" height="3" fill="#5aa8ff" />
-                <rect x="2" y="32" width="28" height="1" fill="#b8e4ff" />
-                <rect x="8" y="37" width="4" height="9" fill="#0d2f80" />
-                <rect x="14" y="37" width="4" height="9" fill="#0d2f80" />
-                <rect x="20" y="37" width="4" height="9" fill="#0d2f80" />
-                <rect x="8" y="37" width="1" height="9" fill="#5aa8ff" />
-                <rect x="14" y="37" width="1" height="9" fill="#5aa8ff" />
-                <rect x="20" y="37" width="1" height="9" fill="#5aa8ff" />
-                <rect x="0" y="48" width="32" height="4" fill="#8fd0ff" />
-                <rect x="0" y="48" width="32" height="1" fill="#d9f2ff" />
-                <rect x="0" y="52" width="32" height="6" fill="#2a6fd6" />
-                <rect x="0" y="56" width="32" height="2" fill="#173f9e" />
+                <rect x="7" y="0" width="6" height="11" fill="#ffd43b" />
+                <rect x="8" y="0" width="4" height="10" fill="#e86a00" />
+                <rect x="19" y="0" width="6" height="11" fill="#ffd43b" />
+                <rect x="20" y="0" width="4" height="10" fill="#e86a00" />
+                <rect x="11" y="8" width="10" height="3" fill="#ffd43b" />
+                <rect x="14" y="9" width="4" height="2" fill="#6e2900" />
+                <rect x="15" y="10" width="2" height="1" fill="#fff1a6" />
+                <rect x="13" y="11" width="6" height="2" fill="#ffd43b" />
+                <rect x="8" y="13" width="16" height="2" fill="#ffd43b" />
+                <rect x="10" y="15" width="12" height="2" fill="#ffb627" />
+                <rect x="11" y="17" width="10" height="2" fill="#ffb627" />
+                <rect x="10" y="19" width="4" height="2" fill="#e06a00" />
+                <rect x="18" y="19" width="4" height="2" fill="#e06a00" />
+                <rect x="9" y="21" width="3" height="1" fill="#6e2900" />
+                <rect x="20" y="21" width="3" height="1" fill="#6e2900" />
+                <rect x="15" y="14" width="2" height="2" fill="#fffbeb" />
+                <rect x="8" y="13" width="16" height="1" fill="#fff4bd" />
+                <rect x="0" y="23" width="32" height="4" fill="#ffd86b" />
+                <rect x="0" y="23" width="32" height="1" fill="#fff6cc" />
+                <rect x="0" y="27" width="32" height="2" fill="#c95a00" />
+                <rect x="3" y="29" width="26" height="19" fill="#eb820e" />
+                <rect x="3" y="29" width="4" height="19" fill="#ffd452" />
+                <rect x="25" y="29" width="4" height="19" fill="#a84400" />
+                <rect x="2" y="32" width="28" height="3" fill="#ffb627" />
+                <rect x="2" y="32" width="28" height="1" fill="#ffe799" />
+                <rect x="8" y="37" width="4" height="9" fill="#5c2100" />
+                <rect x="14" y="37" width="4" height="9" fill="#5c2100" />
+                <rect x="20" y="37" width="4" height="9" fill="#5c2100" />
+                <rect x="8" y="37" width="1" height="9" fill="#ffb627" />
+                <rect x="14" y="37" width="1" height="9" fill="#ffb627" />
+                <rect x="20" y="37" width="1" height="9" fill="#ffb627" />
+                <rect x="0" y="48" width="32" height="4" fill="#ffd86b" />
+                <rect x="0" y="48" width="32" height="1" fill="#fff6cc" />
+                <rect x="0" y="52" width="32" height="6" fill="#c95a00" />
+                <rect x="0" y="56" width="32" height="2" fill="#6e2900" />
             </symbol>
         </defs>
     </svg>

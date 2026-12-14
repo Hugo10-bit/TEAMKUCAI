@@ -57,15 +57,15 @@
             height: 46px;
             padding: 0 14px;
             border-radius: 10px;
-            border: 1.5px solid rgba(150, 210, 255, 0.35);
-            background: rgba(2, 10, 36, 0.72);
+            border: 1.5px solid rgba(255, 205, 95, 0.35);
+            background: rgba(34, 12, 0, 0.78);
             color: var(--ice-50);
             font: inherit;
         }
         .field input:focus {
             outline: none;
             border-color: var(--ice-200);
-            box-shadow: 0 0 0 3px rgba(63, 143, 245, 0.3);
+            box-shadow: 0 0 0 3px rgba(245, 130, 13, 0.35);
         }
         .err {
             margin-bottom: 16px;

@@ -1,24 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
   <defs>
     <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0e3a92"/>
-      <stop offset="55%" stop-color="#051a4e"/>
-      <stop offset="100%" stop-color="#020a24"/>
+      <stop offset="0%" stop-color="#e07208"/>
+      <stop offset="55%" stop-color="#8c3200"/>
+      <stop offset="100%" stop-color="#2b0e00"/>
     </linearGradient>
     <linearGradient id="gold2" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fff4b8"/>
-      <stop offset="50%" stop-color="#ffc53d"/>
-      <stop offset="100%" stop-color="#d48008"/>
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="50%" stop-color="#ffe066"/>
+      <stop offset="100%" stop-color="#f59f00"/>
     </linearGradient>
   </defs>
   <rect width="800" height="500" fill="url(#bg2)"/>
-  <circle cx="400" cy="210" r="240" fill="#3f8ff5" opacity="0.16"/>
-  <rect x="265" y="46" width="270" height="40" rx="20" fill="#1f6bff" stroke="#a6dcff" stroke-width="2"/>
-  <text x="400" y="72" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="18" letter-spacing="3" fill="#eef9ff">BEJE PVP EVENT</text>
-  <text x="400" y="176" text-anchor="middle" font-family="'Arial Black', Impact, sans-serif" font-size="76" fill="#eef9ff" stroke="#082468" stroke-width="8" paint-order="stroke">WIN STREAK</text>
-  <text x="400" y="256" text-anchor="middle" font-family="'Arial Black', Impact, sans-serif" font-size="68" fill="url(#gold2)" stroke="#5c3004" stroke-width="8" paint-order="stroke">EXTRA DL BONUS</text>
-  <rect x="130" y="298" width="540" height="100" rx="18" fill="#04123a" fill-opacity="0.78" stroke="#6fb8ff" stroke-width="2.5"/>
-  <text x="400" y="340" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="22" fill="#eef9ff">MIN BET 1 DL &#8226; NO MAX &#8226; 5% TAX</text>
-  <text x="400" y="374" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="19" fill="#9fd6ff">Post unedited video on TikTok &amp; tag @teamkucai.official</text>
+  <circle cx="400" cy="210" r="240" fill="#ffd43b" opacity="0.18"/>
+  <rect x="265" y="46" width="270" height="40" rx="20" fill="#b84400" stroke="#ffd86b" stroke-width="2"/>
+  <text x="400" y="72" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="18" letter-spacing="3" fill="#fffbeb">BEJE PVP EVENT</text>
+  <text x="400" y="176" text-anchor="middle" font-family="'Arial Black', Impact, sans-serif" font-size="76" fill="#fffbeb" stroke="#4a1800" stroke-width="8" paint-order="stroke">WIN STREAK</text>
+  <text x="400" y="256" text-anchor="middle" font-family="'Arial Black', Impact, sans-serif" font-size="68" fill="url(#gold2)" stroke="#4a1800" stroke-width="8" paint-order="stroke">EXTRA DL BONUS</text>
+  <rect x="130" y="298" width="540" height="100" rx="18" fill="#3a1400" fill-opacity="0.8" stroke="#ffd86b" stroke-width="2.5"/>
+  <text x="400" y="340" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="22" fill="#fffbeb">MIN BET 1 DL &#8226; NO MAX &#8226; 5% TAX</text>
+  <text x="400" y="374" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="19" fill="#ffe08a">Post unedited video on TikTok &amp; tag @teamkucai.official</text>
   <text x="400" y="454" text-anchor="middle" font-family="monospace" font-weight="700" font-size="18" letter-spacing="3" fill="#3ef0a6">FAST PAYOUT 12 - 36 HOURS &#8226; TEAMKUCAI.COM</text>
 </svg>

@@ -1,42 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0a2b7c"/>
-      <stop offset="50%" stop-color="#051646"/>
-      <stop offset="100%" stop-color="#020920"/>
+      <stop offset="0%" stop-color="#c95b00"/>
+      <stop offset="52%" stop-color="#7a2f00"/>
+      <stop offset="100%" stop-color="#2b0e00"/>
     </linearGradient>
     <radialGradient id="glow" cx="50%" cy="40%" r="55%">
-      <stop offset="0%" stop-color="#4ba0ff" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#051646" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#ffd43b" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#5c2100" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fff4b8"/>
-      <stop offset="48%" stop-color="#ffc53d"/>
-      <stop offset="100%" stop-color="#df860b"/>
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="48%" stop-color="#ffe066"/>
+      <stop offset="100%" stop-color="#f59f00"/>
     </linearGradient>
-    <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="50%" stop-color="#a8dcff"/>
-      <stop offset="100%" stop-color="#3f8ff5"/>
+      <stop offset="55%" stop-color="#ffe799"/>
+      <stop offset="100%" stop-color="#ffb627"/>
     </linearGradient>
   </defs>
   <rect width="800" height="500" fill="url(#bg)"/>
   <rect width="800" height="500" fill="url(#glow)"/>
-  <!-- Subtle grid -->
-  <g stroke="#7cc4ff" stroke-opacity="0.1" stroke-width="1">
+  <g stroke="#ffd86b" stroke-opacity="0.14" stroke-width="1">
     <path d="M0 100 H800 M0 200 H800 M0 300 H800 M0 400 H800"/>
     <path d="M100 0 V500 M200 0 V500 M300 0 V500 M400 0 V500 M500 0 V500 M600 0 V500 M700 0 V500"/>
   </g>
-  <!-- Top pill -->
-  <rect x="255" y="42" width="290" height="40" rx="20" fill="#e02f4a" stroke="#ff9aa8" stroke-width="2"/>
+  <rect x="255" y="42" width="290" height="40" rx="20" fill="#e03c14" stroke="#ffb085" stroke-width="2"/>
   <text x="400" y="68" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="18" letter-spacing="3" fill="#ffffff">TEAMKUCAI SPECIAL EVENT</text>
-  <!-- Big headline -->
-  <text x="400" y="162" text-anchor="middle" font-family="'Arial Black', Impact, sans-serif" font-size="68" fill="url(#ice)" stroke="#072162" stroke-width="8" paint-order="stroke">JACKPOT BJ</text>
-  <text x="400" y="252" text-anchor="middle" font-family="'Arial Black', Impact, sans-serif" font-size="88" fill="url(#gold)" stroke="#613304" stroke-width="9" paint-order="stroke">10X MULTIPLIER</text>
-  <!-- Highlight card -->
-  <rect x="110" y="294" width="580" height="106" rx="18" fill="#082468" fill-opacity="0.82" stroke="#80c6ff" stroke-width="2.5"/>
-  <text x="400" y="338" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="24" fill="#eef9ff">HIT 21 GEMS ON FIRST ROUND!</text>
-  <text x="400" y="374" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#9fd6ff">Play 20 DLs &#8594; Win +200 DLs Extra Bonus Reward</text>
-  <!-- Footer tag -->
-  <text x="400" y="454" text-anchor="middle" font-family="monospace" font-weight="700" font-size="18" letter-spacing="3" fill="#ffd36b">RECORD FULL GAMEPLAY &#8226; WATERMARK TEAMKUCAI.COM</text>
+  <text x="400" y="162" text-anchor="middle" font-family="'Arial Black', Impact, sans-serif" font-size="68" fill="url(#cream)" stroke="#4a1800" stroke-width="8" paint-order="stroke">JACKPOT BJ</text>
+  <text x="400" y="252" text-anchor="middle" font-family="'Arial Black', Impact, sans-serif" font-size="88" fill="url(#gold)" stroke="#521c00" stroke-width="9" paint-order="stroke">10X MULTIPLIER</text>
+  <rect x="110" y="294" width="580" height="106" rx="18" fill="#3a1400" fill-opacity="0.82" stroke="#ffd86b" stroke-width="2.5"/>
+  <text x="400" y="338" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="24" fill="#fffbeb">HIT 21 GEMS ON FIRST ROUND!</text>
+  <text x="400" y="374" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#ffe08a">Play 20 DLs &#8594; Win +200 DLs Extra Bonus Reward</text>
+  <text x="400" y="454" text-anchor="middle" font-family="monospace" font-weight="700" font-size="18" letter-spacing="3" fill="#fff0a6">RECORD FULL GAMEPLAY &#8226; WATERMARK TEAMKUCAI.COM</text>
 </svg>

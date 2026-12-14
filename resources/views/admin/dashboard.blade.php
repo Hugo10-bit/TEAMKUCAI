@@ -43,8 +43,8 @@
             height: 42px;
             padding: 0 12px;
             border-radius: 10px;
-            border: 1.5px solid rgba(150, 210, 255, 0.3);
-            background: rgba(2, 10, 36, 0.75);
+            border: 1.5px solid rgba(255, 205, 95, 0.34);
+            background: rgba(34, 12, 0, 0.78);
             color: var(--ice-50);
             font: inherit;
             font-size: 0.94rem;
@@ -89,8 +89,8 @@
             gap: 12px;
             padding: 12px 14px;
             border-radius: 12px;
-            background: rgba(2, 10, 36, 0.6);
-            border: 1px solid rgba(150, 210, 255, 0.2);
+            background: rgba(34, 12, 0, 0.65);
+            border: 1px solid rgba(255, 205, 95, 0.24);
         }
         .adm-item-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
         .adm-item-info img { width: 52px; height: 36px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
@@ -106,8 +106,8 @@
             font-size: 0.78rem;
             padding: 4px 10px;
             border-radius: 8px;
-            background: rgba(2, 10, 36, 0.7);
-            border: 1px solid rgba(150, 210, 255, 0.28);
+            background: rgba(34, 12, 0, 0.72);
+            border: 1px solid rgba(255, 205, 95, 0.3);
             color: var(--ice-200);
         }
     </style>
