@@ -127,6 +127,20 @@
             <a href="{{ route('home') }}" class="auth-back">← Kembali ke Website</a>
         </div>
     </main>
+
+    @if(session('status') || $errors->any())
+    <div class="toast show" id="admin-toast" role="status" aria-live="polite"
+         style="{{ $errors->any() ? 'background: linear-gradient(180deg, #c92a2a, #7d1111); border-color: #ffa8a8;' : '' }}">
+        <span class="ti" style="{{ $errors->any() ? 'background:#ff6b6b; color:#fff;' : '' }}">{{ $errors->any() ? '!' : '✓' }}</span>
+        <span class="toast-msg">{{ session('status') ?? $errors->first() }}</span>
+    </div>
+    <script>
+        setTimeout(() => {
+            const t = document.getElementById('admin-toast');
+            if (t) t.classList.remove('show');
+        }, 3800);
+    </script>
+    @endif
 </body>
 
 </html>

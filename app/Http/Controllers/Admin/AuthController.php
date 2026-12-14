@@ -68,7 +68,9 @@ class AuthController extends Controller
         $request->session()->regenerate();
         $request->session()->put('admin_last_activity', now()->timestamp);
 
-        return redirect()->intended(route('admin.dashboard'));
+        return redirect()
+            ->intended(route('admin.dashboard'))
+            ->with('status', 'Login berhasil! Selamat datang di Admin Panel.');
     }
 
     public function logout(Request $request): RedirectResponse
@@ -79,6 +81,6 @@ class AuthController extends Controller
 
         return redirect()
             ->route('admin.login')
-            ->with('status', 'Kamu sudah keluar. Silakan login kembali untuk mengakses Admin Panel.');
+            ->with('status', 'Logout berhasil! Silakan login kembali untuk mengakses Admin Panel.');
     }
 }

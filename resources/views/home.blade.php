@@ -480,7 +480,7 @@
         </div>
     </aside>
 
-    <div class="toast" id="toast" role="status" aria-live="polite">
+    <div class="toast" id="toast" role="status" aria-live="polite" data-flash="{{ session('status') }}">
         <span class="ti">✓</span>
         <span class="toast-msg"></span>
     </div>

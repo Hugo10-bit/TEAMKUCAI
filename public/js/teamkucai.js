@@ -131,12 +131,13 @@
 
     function showToast(msg) {
         const toast = document.getElementById('toast');
-        if (!toast) return;
+        if (!toast || !msg) return;
         toast.querySelector('.toast-msg').textContent = msg;
         toast.classList.add('show');
         clearTimeout(showToast.timer);
-        showToast.timer = setTimeout(() => toast.classList.remove('show'), 2500);
+        showToast.timer = setTimeout(() => toast.classList.remove('show'), 3200);
     }
+    window.tkToast = showToast;
 
     function updateTimeAgo() {
         const el = document.getElementById('world-updated');
@@ -529,6 +530,20 @@
         let pollTimer = null;
 
         const csrf = () => (document.querySelector('meta[name="csrf-token"]') || {}).content || '';
+        const notify = (msg) => { if (typeof window.tkToast === 'function') window.tkToast(msg); };
+
+        // Show server flash toast or post-logout toast on homepage load
+        const toastEl = document.getElementById('toast');
+        if (toastEl && toastEl.dataset.flash) {
+            setTimeout(() => notify(toastEl.dataset.flash), 200);
+        }
+        try {
+            const pendingToast = sessionStorage.getItem('tk-pending-toast');
+            if (pendingToast) {
+                sessionStorage.removeItem('tk-pending-toast');
+                setTimeout(() => notify(pendingToast), 200);
+            }
+        } catch (_) {}
 
         const showError = (msg) => {
             if (!errEl) return;
@@ -673,6 +688,7 @@
                 currentUser = data.user;
                 loginForm.reset();
                 updateView();
+                notify('Login berhasil! Selamat datang kembali.');
             } catch (_) {
                 showError('Koneksi gagal. Coba lagi.');
             }
@@ -704,6 +720,7 @@
                 currentUser = data.user;
                 regForm.reset();
                 updateView();
+                notify('Pendaftaran berhasil! Akun kamu sudah aktif.');
             } catch (_) {
                 showError('Koneksi gagal. Coba lagi.');
             }
@@ -718,6 +735,7 @@
             } catch (_) {}
             currentUser = null;
             updateView();
+            try { sessionStorage.setItem('tk-pending-toast', 'Logout berhasil! Silakan login kembali jika ingin chat.'); } catch (_) {}
             window.location.reload();
         });
 
@@ -736,7 +754,10 @@
                     },
                     body: JSON.stringify({ channel: activeChannel, body }),
                 });
-                if (res.ok) fetchMessages();
+                if (res.ok) {
+                    fetchMessages();
+                    notify('Pesan berhasil dikirim!');
+                }
             } catch (_) {}
         });
     });

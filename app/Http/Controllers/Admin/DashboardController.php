@@ -120,7 +120,7 @@ class DashboardController extends Controller
     {
         $event->delete();
 
-        return back()->with('status', 'Event dihapus.');
+        return back()->with('status', 'Event berhasil dihapus!');
     }
 
     public function storeRule(Request $request): RedirectResponse
@@ -149,14 +149,14 @@ class DashboardController extends Controller
             'is_active' => true,
         ]);
 
-        return back()->with('status', 'Aturan permainan ditambahkan!');
+        return back()->with('status', 'Aturan permainan baru berhasil ditambahkan!');
     }
 
     public function destroyRule(GameRule $rule): RedirectResponse
     {
         $rule->delete();
 
-        return back()->with('status', 'Aturan permainan dihapus.');
+        return back()->with('status', 'Aturan permainan berhasil dihapus!');
     }
 
     public function storePartner(Request $request): RedirectResponse
