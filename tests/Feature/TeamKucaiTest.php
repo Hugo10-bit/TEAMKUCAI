@@ -89,13 +89,30 @@ class TeamKucaiTest extends TestCase
         $this->get('/admin')->assertRedirect('/admin/login');
     }
 
-    public function test_member_chat_register_and_cannot_access_admin(): void
+    public function test_owner_login_from_chat_redirects_to_admin_and_member_is_restricted(): void
     {
+        // Owner logging in from chat drawer gets redirect_url to /admin
+        $ownerLogin = $this->postJson('/chat/login', [
+            'whatsapp' => 'owner@teamkucai.com',
+            'password' => 'Kucai#Adm92!Secure',
+        ]);
+        $ownerLogin->assertStatus(200)
+            ->assertJson([
+                'ok' => true,
+                'user' => ['is_admin' => true],
+                'redirect_url' => route('admin.dashboard'),
+            ]);
+        $this->post('/admin/logout');
+
+        // Member registers, can chat, has no admin redirect, and cannot access /admin
         $reg = $this->postJson('/chat/register', [
             'whatsapp' => '081234567890',
             'password' => 'member123',
         ]);
-        $reg->assertStatus(201)->assertJson(['ok' => true]);
+        $reg->assertStatus(201)->assertJson([
+            'ok' => true,
+            'user' => ['is_admin' => false],
+        ]);
 
         // Member can send chat message
         $this->postJson('/chat/messages', [
@@ -103,8 +120,8 @@ class TeamKucaiTest extends TestCase
             'body' => 'Halo semuanya!',
         ])->assertStatus(201)->assertJson(['ok' => true]);
 
-        // Member CANNOT access /admin
-        $this->get('/admin')->assertRedirect('/admin/login');
+        // Member CANNOT access /admin (redirected back to homepage)
+        $this->get('/admin')->assertRedirect('/');
     }
 
     public function test_world_webhook_api_updates_world_with_valid_token(): void

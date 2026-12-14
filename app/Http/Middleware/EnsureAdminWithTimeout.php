@@ -22,12 +22,8 @@ class EnsureAdminWithTimeout
 
         $user = Auth::user();
         if (($user->role ?? 'member') !== 'admin') {
-            Auth::logout();
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
-
-            return redirect()->route('admin.login')
-                ->withErrors(['email' => 'Akses ditolak. Hanya akun Admin yang dapat masuk.']);
+            return redirect()->route('home')
+                ->with('status', 'Akses ditolak. Dashboard hanya untuk Owner/Admin.');
         }
 
         $timeout = (int) env('ADMIN_SESSION_TIMEOUT_SECONDS', self::TIMEOUT_SECONDS);

@@ -687,6 +687,11 @@
                 }
                 currentUser = data.user;
                 loginForm.reset();
+                if (data.user && data.user.is_admin && data.redirect_url) {
+                    notify('Login Owner berhasil! Mengarahkan ke Admin Panel...');
+                    setTimeout(() => { window.location.href = data.redirect_url; }, 450);
+                    return;
+                }
                 updateView();
                 notify('Login berhasil! Selamat datang kembali.');
             } catch (_) {

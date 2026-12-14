@@ -115,11 +115,13 @@ class ChatController extends Controller
         $request->session()->regenerate();
         if ($user->isAdmin()) {
             $request->session()->put('admin_last_activity', now()->timestamp);
+            $request->session()->flash('status', 'Login berhasil! Selamat datang di Admin Panel.');
         }
 
         return response()->json([
             'ok' => true,
             'user' => $this->formatUser($user),
+            'redirect_url' => $user->isAdmin() ? route('admin.dashboard') : null,
         ]);
     }
 
