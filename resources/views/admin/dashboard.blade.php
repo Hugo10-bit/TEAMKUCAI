@@ -221,8 +221,8 @@
                                 <input name="tiktok_handle" value="{{ $settings['tiktok_handle'] ?? '' }}">
                             </div>
                             <div class="adm-field">
-                                <label>Discord URL</label>
-                                <input name="discord_url" value="{{ $settings['discord_url'] ?? '' }}">
+                                <label>Grup WA Kucai URL</label>
+                                <input name="wa_group_url" value="{{ $settings['wa_group_url'] ?? '' }}">
                             </div>
                             <div class="adm-field">
                                 <label>Claim Hashtags</label>

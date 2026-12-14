@@ -59,7 +59,7 @@ class DashboardController extends Controller
             'youtube_title' => ['nullable', 'string', 'max:120'],
             'tiktok_url' => ['nullable', 'url', 'max:255'],
             'tiktok_handle' => ['nullable', 'string', 'max:60'],
-            'discord_url' => ['nullable', 'url', 'max:255'],
+            'wa_group_url' => ['nullable', 'url', 'max:255'],
             'claim_hashtags' => ['nullable', 'string', 'max:160'],
         ]);
 
