@@ -495,3 +495,249 @@
         }
     });
 })();
+
+// --- Smooth Slide-Over Chat Drawer (Private & Public) ---
+(function () {
+    'use strict';
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const drawer = document.getElementById('chat-drawer');
+        const backdrop = document.getElementById('chat-backdrop');
+        const closeBtn = document.getElementById('chat-close');
+        const titleEl = document.getElementById('chat-drawer-title');
+        const authView = document.getElementById('chat-auth-view');
+        const roomView = document.getElementById('chat-room-view');
+        const seg = document.getElementById('chat-seg');
+        const loginForm = document.getElementById('chat-login-form');
+        const regForm = document.getElementById('chat-register-form');
+        const errEl = document.getElementById('chat-auth-error');
+        const userLabel = document.getElementById('chat-user-label');
+        const adminLink = document.getElementById('chat-admin-link');
+        const logoutBtn = document.getElementById('chat-logout-btn');
+        const messagesEl = document.getElementById('chat-messages');
+        const sendForm = document.getElementById('chat-send-form');
+        const msgInput = document.getElementById('chat-msg-input');
+
+        if (!drawer || !backdrop) return;
+
+        const cfgEl = document.getElementById('tk-config');
+        const cfg = cfgEl ? JSON.parse(cfgEl.textContent) : {};
+        const brandName = (cfg.brandPrefix || 'TEAM') + (cfg.brandSuffix || 'KUCAI');
+
+        let activeChannel = 'private';
+        let currentUser = null;
+        let pollTimer = null;
+
+        const csrf = () => (document.querySelector('meta[name="csrf-token"]') || {}).content || '';
+
+        const showError = (msg) => {
+            if (!errEl) return;
+            errEl.textContent = msg;
+            errEl.classList.add('show');
+        };
+        const clearError = () => {
+            if (!errEl) return;
+            errEl.textContent = '';
+            errEl.classList.remove('show');
+        };
+
+        const setAuthTab = (mode) => {
+            clearError();
+            seg.setAttribute('data-mode', mode);
+            seg.querySelectorAll('.chat-seg-btn').forEach(b => {
+                b.classList.toggle('active', b.getAttribute('data-auth-tab') === mode);
+            });
+            loginForm.style.display = mode === 'login' ? 'block' : 'none';
+            regForm.style.display = mode === 'register' ? 'block' : 'none';
+        };
+
+        seg.querySelectorAll('.chat-seg-btn').forEach(btn => {
+            btn.addEventListener('click', () => setAuthTab(btn.getAttribute('data-auth-tab')));
+        });
+
+        const escapeHtml = (str) => String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+
+        const renderMessages = (list) => {
+            if (!list || !list.length) {
+                messagesEl.innerHTML = '<div class="chat-empty">Belum ada pesan. Mulai percakapan sekarang!</div>';
+                return;
+            }
+            messagesEl.innerHTML = list.map(m => `
+                <div class="chat-msg ${m.is_mine ? 'mine' : ''}">
+                    <div class="chat-msg-meta">
+                        <span>${escapeHtml(m.sender)}</span>
+                        <span class="tm">${escapeHtml(m.time)}</span>
+                    </div>
+                    <div class="chat-msg-body">${escapeHtml(m.body)}</div>
+                </div>
+            `).join('');
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+        };
+
+        const fetchMessages = async () => {
+            if (!currentUser || !drawer.classList.contains('open')) return;
+            try {
+                const res = await fetch(`/chat/messages?channel=${activeChannel}`, { cache: 'no-cache' });
+                if (res.status === 401) {
+                    currentUser = null;
+                    updateView();
+                    return;
+                }
+                const data = await res.json();
+                if (data.ok) renderMessages(data.messages);
+            } catch (_) {}
+        };
+
+        const updateView = () => {
+            if (currentUser) {
+                authView.style.display = 'none';
+                roomView.style.display = 'flex';
+                userLabel.textContent = currentUser.is_admin
+                    ? `Admin (${currentUser.name})`
+                    : currentUser.masked_whatsapp;
+                if (adminLink) adminLink.style.display = currentUser.is_admin ? 'inline' : 'none';
+                fetchMessages();
+                clearInterval(pollTimer);
+                pollTimer = setInterval(fetchMessages, 5000);
+            } else {
+                clearInterval(pollTimer);
+                roomView.style.display = 'none';
+                authView.style.display = 'block';
+            }
+        };
+
+        const syncStatus = async () => {
+            try {
+                const res = await fetch('/chat/status', { cache: 'no-cache' });
+                const data = await res.json();
+                currentUser = data.authenticated ? data.user : null;
+                updateView();
+            } catch (_) {}
+        };
+
+        const openDrawer = (channel) => {
+            activeChannel = channel === 'public' ? 'public' : 'private';
+            titleEl.textContent = activeChannel === 'private'
+                ? `${brandName} CHAT PRIVAT`
+                : 'CHAT PUBLIK';
+            clearError();
+            backdrop.classList.add('open');
+            drawer.classList.add('open');
+            drawer.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            syncStatus();
+        };
+
+        const closeDrawer = () => {
+            clearInterval(pollTimer);
+            backdrop.classList.remove('open');
+            drawer.classList.remove('open');
+            drawer.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        };
+
+        document.querySelectorAll('[data-open-chat]').forEach(btn => {
+            btn.addEventListener('click', () => openDrawer(btn.getAttribute('data-open-chat')));
+        });
+        closeBtn.addEventListener('click', closeDrawer);
+        backdrop.addEventListener('click', closeDrawer);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+        });
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearError();
+            const fd = new FormData(loginForm);
+            try {
+                const res = await fetch('/chat/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrf(),
+                    },
+                    body: JSON.stringify({
+                        whatsapp: fd.get('whatsapp'),
+                        password: fd.get('password'),
+                    }),
+                });
+                const data = await res.json();
+                if (!res.ok || !data.ok) {
+                    showError(data.message || 'Gagal masuk. Periksa nomor & kata sandi.');
+                    return;
+                }
+                currentUser = data.user;
+                loginForm.reset();
+                updateView();
+            } catch (_) {
+                showError('Koneksi gagal. Coba lagi.');
+            }
+        });
+
+        regForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearError();
+            const fd = new FormData(regForm);
+            try {
+                const res = await fetch('/chat/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrf(),
+                    },
+                    body: JSON.stringify({
+                        whatsapp: fd.get('whatsapp'),
+                        password: fd.get('password'),
+                    }),
+                });
+                const data = await res.json();
+                if (!res.ok || !data.ok) {
+                    const firstErr = data.errors ? Object.values(data.errors)[0][0] : null;
+                    showError(firstErr || data.message || 'Pendaftaran gagal.');
+                    return;
+                }
+                currentUser = data.user;
+                regForm.reset();
+                updateView();
+            } catch (_) {
+                showError('Koneksi gagal. Coba lagi.');
+            }
+        });
+
+        logoutBtn.addEventListener('click', async () => {
+            try {
+                await fetch('/chat/logout', {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': csrf() },
+                });
+            } catch (_) {}
+            currentUser = null;
+            updateView();
+            window.location.reload();
+        });
+
+        sendForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const body = msgInput.value.trim();
+            if (!body) return;
+            msgInput.value = '';
+            try {
+                const res = await fetch('/chat/messages', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': csrf(),
+                    },
+                    body: JSON.stringify({ channel: activeChannel, body }),
+                });
+                if (res.ok) fetchMessages();
+            } catch (_) {}
+        });
+    });
+})();

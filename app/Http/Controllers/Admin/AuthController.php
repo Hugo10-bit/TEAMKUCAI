@@ -3,16 +3,20 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class AuthController extends Controller
 {
     public function showLogin(): View|RedirectResponse
     {
-        if (Auth::check()) {
+        if (Auth::check() && Auth::user()->isAdmin()) {
             return redirect()->route('admin.dashboard');
         }
 
@@ -21,20 +25,50 @@ class AuthController extends Controller
 
     public function login(Request $request): RedirectResponse
     {
-        $credentials = $request->validate([
-            'email' => ['required', 'email'],
+        $data = $request->validate([
+            'email' => ['required', 'string', 'max:120'],
             'password' => ['required', 'string'],
         ]);
 
-        if (Auth::attempt($credentials, $request->boolean('remember'))) {
-            $request->session()->regenerate();
+        $throttleKey = 'admin-login:' . Str::lower(trim($data['email'])) . '|' . $request->ip();
 
-            return redirect()->intended(route('admin.dashboard'));
+        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            $seconds = RateLimiter::availableIn($throttleKey);
+
+            return back()->withErrors([
+                'email' => "Terlalu banyak percobaan login. Coba lagi dalam {$seconds} detik.",
+            ])->onlyInput('email');
         }
 
-        return back()->withErrors([
-            'email' => 'Email atau password salah.',
-        ])->onlyInput('email');
+        $login = trim($data['email']);
+        $normalizedPhone = preg_replace('/\D+/', '', $login);
+
+        $user = User::query()
+            ->where('role', 'admin')
+            ->where(function ($q) use ($login, $normalizedPhone) {
+                $q->where('email', Str::lower($login));
+                if (strlen($normalizedPhone) >= 8) {
+                    $q->orWhere('whatsapp', $normalizedPhone);
+                }
+            })
+            ->first();
+
+        if (!$user || !Hash::check($data['password'], $user->password)) {
+            RateLimiter::hit($throttleKey, 60);
+
+            return back()->withErrors([
+                'email' => 'Email / WhatsApp atau kata sandi admin salah.',
+            ])->onlyInput('email');
+        }
+
+        RateLimiter::clear($throttleKey);
+
+        // Never use remember-me cookie for admin; require fresh login after logout/timeout
+        Auth::login($user, false);
+        $request->session()->regenerate();
+        $request->session()->put('admin_last_activity', now()->timestamp);
+
+        return redirect()->intended(route('admin.dashboard'));
     }
 
     public function logout(Request $request): RedirectResponse
@@ -43,6 +77,8 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('admin.login');
+        return redirect()
+            ->route('admin.login')
+            ->with('status', 'Kamu sudah keluar. Silakan login kembali untuk mengakses Admin Panel.');
     }
 }

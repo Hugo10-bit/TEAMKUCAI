@@ -20,8 +20,25 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'whatsapp',
         'password',
+        'role',
     ];
+
+    public function isAdmin(): bool
+    {
+        return ($this->role ?? 'member') === 'admin';
+    }
+
+    public function maskedWhatsapp(): string
+    {
+        $raw = preg_replace('/\D+/', '', (string) ($this->whatsapp ?? ''));
+        if (strlen($raw) < 6) {
+            return $this->name;
+        }
+
+        return substr($raw, 0, 4) . str_repeat('•', max(2, strlen($raw) - 6)) . substr($raw, -2);
+    }
 
     /**
      * The attributes that should be hidden for serialization.

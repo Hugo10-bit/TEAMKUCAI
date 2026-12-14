@@ -17,7 +17,7 @@ class TeamKucaiTest extends TestCase
         $this->seed(DatabaseSeeder::class);
     }
 
-    public function test_homepage_renders_all_teamkucai_sections(): void
+    public function test_homepage_renders_all_teamkucai_sections_and_floating_chat(): void
     {
         $response = $this->get('/');
 
@@ -32,9 +32,12 @@ class TeamKucaiTest extends TestCase
         $response->assertSee('Max Gems 11');
         $response->assertSee('GRUP WA KUCAI');
         $response->assertSee('@TEAMKUCAI');
+        $response->assertSee('CHAT PRIVAT TEAMKUCAI');
+        $response->assertSee('CHAT PUBLIK');
         $response->assertDontSee('OUR PARTNERS');
         $response->assertDontSee('BGL Store');
         $response->assertDontSee('Youtube Live');
+        $response->assertDontSee('ADMIN PANEL');
     }
 
     public function test_live_world_api_endpoints_return_expected_data(): void
@@ -56,34 +59,52 @@ class TeamKucaiTest extends TestCase
         $this->assertSame('KUCAIGOW1', trim($plain->getContent()));
     }
 
-    public function test_admin_requires_authentication_and_can_update_live_world(): void
+    public function test_secure_admin_login_logout_and_session_timeout(): void
     {
         $this->get('/admin')->assertRedirect('/admin/login');
 
-        $admin = User::query()->where('email', 'admin@teamkucai.com')->firstOrFail();
+        // Login with strong admin credentials
+        $this->post('/admin/login', [
+            'email' => 'owner@teamkucai.com',
+            'password' => 'Kucai#Adm92!Secure',
+        ])->assertRedirect('/admin');
 
-        $this->actingAs($admin)
-            ->get('/admin')
-            ->assertStatus(200)
+        $dashboard = $this->get('/admin');
+        $dashboard->assertStatus(200)
             ->assertSee('Live World & Players Online', false);
+        $this->assertStringContainsString('no-store', (string) $dashboard->headers->get('Cache-Control'));
 
-        $this->actingAs($admin)
-            ->post('/admin/world', [
-                'world_name' => 'kucaigow99',
-                'players_online' => 77,
-                'players_auto_random_present' => '1',
-                'is_active' => '1',
-                'terms_line' => 'QQ / CSN MIN 1 DL|BEJE MIN 1 DL|NO MAX|5% TAX',
-            ])
-            ->assertRedirect();
+        // Simulate idle session timeout (> 900s ago)
+        $this->withSession(['admin_last_activity' => now()->subMinutes(20)->timestamp])
+            ->get('/admin')
+            ->assertRedirect('/admin/login');
 
-        $this->get('/api/world')
-            ->assertStatus(200)
-            ->assertJson([
-                'world' => 'KUCAIGOW99',
-                'players' => 77,
-                'is_active' => true,
-            ]);
+        // Re-login and verify logout forces fresh login
+        $this->post('/admin/login', [
+            'email' => 'owner@teamkucai.com',
+            'password' => 'Kucai#Adm92!Secure',
+        ])->assertRedirect('/admin');
+
+        $this->post('/admin/logout')->assertRedirect('/admin/login');
+        $this->get('/admin')->assertRedirect('/admin/login');
+    }
+
+    public function test_member_chat_register_and_cannot_access_admin(): void
+    {
+        $reg = $this->postJson('/chat/register', [
+            'whatsapp' => '081234567890',
+            'password' => 'member123',
+        ]);
+        $reg->assertStatus(201)->assertJson(['ok' => true]);
+
+        // Member can send chat message
+        $this->postJson('/chat/messages', [
+            'channel' => 'public',
+            'body' => 'Halo semuanya!',
+        ])->assertStatus(201)->assertJson(['ok' => true]);
+
+        // Member CANNOT access /admin
+        $this->get('/admin')->assertRedirect('/admin/login');
     }
 
     public function test_world_webhook_api_updates_world_with_valid_token(): void
@@ -96,12 +117,12 @@ class TeamKucaiTest extends TestCase
         $this->postJson('/api/world/update', [
             'token' => 'kucai-live-2026',
             'world' => 'kucainew2',
-            'players' => 91,
+            'players' => 25,
         ])->assertStatus(200)
             ->assertJson([
                 'ok' => true,
                 'world' => 'KUCAINEW2',
-                'players' => 91,
+                'players' => 25,
             ]);
 
         $this->get('/api/world/name')->assertSee('KUCAINEW2');

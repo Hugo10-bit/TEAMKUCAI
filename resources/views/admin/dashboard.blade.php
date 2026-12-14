@@ -125,6 +125,7 @@
             <span>ADMIN<b>PANEL</b></span>
         </a>
         <div class="nav-actions">
+            <span class="api-pill" id="session-countdown" title="Sesi otomatis habis jika tidak aktif">Sesi: 15:00</span>
             <a href="{{ route('home') }}" class="btn btn-ice btn-sm">Lihat Website</a>
             <form method="POST" action="{{ route('admin.logout') }}">
                 @csrf
@@ -352,6 +353,30 @@
             </div>
         </div>
     </main>
+    <script>
+        (function () {
+            const timeoutSec = {{ (int) env('ADMIN_SESSION_TIMEOUT_SECONDS', 900) }};
+            let remaining = timeoutSec;
+            const el = document.getElementById('session-countdown');
+
+            const format = (s) => {
+                const m = Math.floor(s / 60);
+                const r = s % 60;
+                return `Sesi: ${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+            };
+
+            const resetTimer = () => { remaining = timeoutSec; };
+            ['click', 'keydown', 'mousemove'].forEach(evt => document.addEventListener(evt, resetTimer, { passive: true }));
+
+            setInterval(() => {
+                remaining = Math.max(0, remaining - 1);
+                if (el) el.textContent = format(remaining);
+                if (remaining <= 0) {
+                    window.location.href = "{{ route('admin.login') }}";
+                }
+            }, 1000);
+        })();
+    </script>
 </body>
 
 </html>

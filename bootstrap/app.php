@@ -13,6 +13,9 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->trustProxies(at: '*');
         $middleware->redirectGuestsTo('/admin/login');
+        $middleware->alias([
+            'admin.secure' => \App\Http\Middleware\EnsureAdminWithTimeout::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

@@ -101,18 +101,24 @@
                 <p>Masuk untuk mengatur Live World & konten website</p>
             </div>
 
+            @if(session('status'))
+                <div style="margin-bottom:16px; padding:10px 14px; border-radius:10px; background:rgba(62,240,166,0.14); border:1px solid rgba(62,240,166,0.55); color:#c9ffe8; font-size:0.9rem;">
+                    {{ session('status') }}
+                </div>
+            @endif
+
             @if($errors->any())
                 <div class="err">{{ $errors->first() }}</div>
             @endif
 
-            <form method="POST" action="{{ route('admin.login.post') }}">
+            <form method="POST" action="{{ route('admin.login.post') }}" autocomplete="off">
                 @csrf
                 <div class="field">
-                    <label for="email">Email</label>
-                    <input id="email" type="email" name="email" value="{{ old('email', 'admin@teamkucai.com') }}" required autofocus>
+                    <label for="email">Email atau Nomor WhatsApp Admin</label>
+                    <input id="email" type="text" name="email" value="{{ old('email') }}" required autofocus placeholder="owner@teamkucai.com">
                 </div>
                 <div class="field">
-                    <label for="password">Password</label>
+                    <label for="password">Kata Sandi</label>
                     <input id="password" type="password" name="password" required placeholder="••••••••">
                 </div>
                 <button type="submit" class="btn btn-gold" style="width:100%;">Masuk Dashboard</button>

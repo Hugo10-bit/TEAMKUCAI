@@ -7,6 +7,7 @@
     <meta name="description" content="{{ $brandName }} — Since {{ $settings['since_year'] ?? '2025' }}">
     <meta name="keywords" content="{{ $brandName }}, BJ, QQ, CSN, Blackjack, Growtopia, Trusted Team">
     <meta name="author" content="{{ $brandName }}">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#2b1000">
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/teamkucai-logo.svg') }}">
     <title>{{ $brandName }} — Since {{ $settings['since_year'] ?? '2025' }}</title>
@@ -166,17 +167,17 @@
                             </button>
                         </div>
 
-                        @auth
+                        @if(auth()->check() && auth()->user()->isAdmin())
                         <form method="POST" action="{{ route('admin.world.update') }}" style="margin-top: 16px; padding-top: 14px; border-top: 1px dashed rgba(255,215,120,0.35); display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center;">
                             @csrf
                             <input type="hidden" name="is_active" value="{{ ($settings['is_active'] ?? '1') === '1' ? '1' : '0' }}">
                             <input type="text" name="world_name" value="{{ strtoupper($settings['world_name'] ?? 'KUCAIGOW1') }}" aria-label="Edit World Name" required
                                 style="height: 38px; width: 170px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #ffd86b; background: rgba(34,12,0,0.8); color: #fffbeb; font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.05em;">
-                            <input type="number" name="players_online" min="0" value="{{ $settings['players_online'] ?? '48' }}" aria-label="Edit Players Online" required
+                            <input type="number" name="players_online" min="0" value="{{ $settings['players_online'] ?? '21' }}" aria-label="Edit Players Online" required
                                 style="height: 38px; width: 82px; padding: 0 10px; border-radius: 10px; border: 1.5px solid rgba(255,215,120,0.5); background: rgba(34,12,0,0.8); color: #fffbeb; font-weight: 700; text-align: center;">
                             <button type="submit" class="btn btn-gold" style="min-height: 38px; padding: 0 14px; font-size: 0.8rem;">Simpan World</button>
                         </form>
-                        @endauth
+                        @endif
                     </div>
 
                     <svg class="pillar pillar-r" aria-hidden="true"><use href="#i-pillar" /></svg>
@@ -368,11 +369,116 @@
             </div>
             <div class="footer-bottom">
                 <p>&copy; {{ $settings['since_year'] ?? '2025' }}–{{ date('Y') }} {{ $brandName }}. <span data-i18n="footer-rights">All Rights Reserved.</span></p>
-                <a href="{{ route('admin.dashboard') }}" class="footer-admin-link">ADMIN PANEL</a>
                 <p class="footer-legal" data-i18n="footer-legal"></p>
             </div>
         </div>
     </footer>
+
+    <!-- Floating Chat Buttons (bottom-right) -->
+    <div class="chat-fab-stack" id="chat-fab-stack">
+        <button type="button" class="chat-fab" data-open-chat="private">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>CHAT PRIVAT {{ $brandName }}</span>
+        </button>
+        <button type="button" class="chat-fab" data-open-chat="public">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>CHAT PUBLIK</span>
+        </button>
+    </div>
+
+    <!-- Smooth Slide-Over Chat Drawer -->
+    <div class="chat-backdrop" id="chat-backdrop"></div>
+    <aside class="chat-drawer" id="chat-drawer" aria-hidden="true">
+        <div class="chat-drawer-head">
+            <span class="live-pip"></span>
+            <div>
+                <div class="chat-drawer-title" id="chat-drawer-title">{{ $brandName }} CHAT PRIVAT</div>
+                <div class="chat-drawer-sub">Khusus member</div>
+            </div>
+            <button type="button" class="chat-close" id="chat-close" aria-label="Tutup chat">✕</button>
+        </div>
+
+        <div class="chat-drawer-body">
+            <!-- Guest Auth View -->
+            <div class="chat-auth-wrap" id="chat-auth-view">
+                <div class="chat-lock-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </div>
+                <h3>Chat khusus member</h3>
+                <p class="chat-auth-desc">Masuk atau buat akun gratis dengan nomor WhatsApp kamu untuk membaca dan mengirim pesan.</p>
+
+                <div class="chat-seg" id="chat-seg" data-mode="login">
+                    <span class="chat-seg-indicator" aria-hidden="true"></span>
+                    <button type="button" class="chat-seg-btn active" data-auth-tab="login">MASUK</button>
+                    <button type="button" class="chat-seg-btn" data-auth-tab="register">DAFTAR</button>
+                </div>
+
+                <div class="chat-error" id="chat-auth-error"></div>
+
+                <!-- Form MASUK -->
+                <form class="chat-form" id="chat-login-form">
+                    <div class="chat-field">
+                        <label for="chat-login-wa">Nomor WhatsApp</label>
+                        <input id="chat-login-wa" type="text" name="whatsapp" placeholder="0812..." required autocomplete="username">
+                    </div>
+                    <div class="chat-field">
+                        <label for="chat-login-pw">Kata sandi</label>
+                        <input id="chat-login-pw" type="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn-ice" style="width:100%;">MASUK</button>
+                    <p class="chat-foot-note" style="text-align:left; margin-top:12px;">
+                        <a href="{{ $settings['whatsapp_url'] ?? '#' }}" target="_blank" rel="noopener noreferrer" style="color:var(--ice-200);">Lupa kata sandi?</a>
+                    </p>
+                </form>
+
+                <!-- Form DAFTAR -->
+                <form class="chat-form" id="chat-register-form" style="display:none;">
+                    <div class="chat-field">
+                        <label for="chat-reg-wa">Nomor WhatsApp</label>
+                        <input id="chat-reg-wa" type="text" name="whatsapp" placeholder="0812..." required>
+                        <p class="chat-hint">contoh 0812 3456 7890 atau +60 12 345 6789</p>
+                    </div>
+                    <div class="chat-field">
+                        <label for="chat-reg-pw">Buat kata sandi</label>
+                        <input id="chat-reg-pw" type="password" name="password" placeholder="Minimal 6 karakter" minlength="6" required>
+                    </div>
+                    <button type="submit" class="btn btn-ice" style="width:100%;">
+                        <svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px;">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.8 5.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884Z"/>
+                        </svg>
+                        <span>LANJUT</span>
+                    </button>
+                    <p class="chat-foot-note">Satu akun per nomor WhatsApp. Nomormu tampil di chat dengan 2 digit disembunyikan.</p>
+                </form>
+            </div>
+
+            <!-- Logged-in Chat Room -->
+            <div class="chat-room" id="chat-room-view" style="display:none;">
+                <div class="chat-user-bar">
+                    <span id="chat-user-label" style="font-weight:700; color:var(--ice-50);"></span>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <a href="{{ route('admin.dashboard') }}" id="chat-admin-link" style="display:none; color:var(--gold); font-weight:700; font-size:0.78rem;">Admin Panel</a>
+                        <button type="button" id="chat-logout-btn" style="color:#ffd6dc; font-weight:700; font-size:0.78rem;">Keluar</button>
+                    </div>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="chat-empty">Belum ada pesan. Mulai percakapan sekarang!</div>
+                </div>
+                <form class="chat-send-form" id="chat-send-form">
+                    <input type="text" id="chat-msg-input" placeholder="Tulis pesan..." maxlength="500" required autocomplete="off">
+                    <button type="submit" class="btn btn-gold" style="min-height:44px; padding:0 16px; font-size:0.82rem;">Kirim</button>
+                </form>
+            </div>
+        </div>
+    </aside>
 
     <div class="toast" id="toast" role="status" aria-live="polite">
         <span class="ti">✓</span>
