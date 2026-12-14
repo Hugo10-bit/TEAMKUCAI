@@ -173,6 +173,18 @@
                                 <span class="copy-label" data-i18n="copy-label">Copy World Name</span>
                             </button>
                         </div>
+
+                        @auth
+                        <form method="POST" action="{{ route('admin.world.update') }}" style="margin-top: 16px; padding-top: 14px; border-top: 1px dashed rgba(255,215,120,0.35); display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center;">
+                            @csrf
+                            <input type="hidden" name="is_active" value="{{ ($settings['is_active'] ?? '1') === '1' ? '1' : '0' }}">
+                            <input type="text" name="world_name" value="{{ strtoupper($settings['world_name'] ?? 'KUCAIGOW1') }}" aria-label="Edit World Name" required
+                                style="height: 38px; width: 170px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #ffd86b; background: rgba(34,12,0,0.8); color: #fffbeb; font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.05em;">
+                            <input type="number" name="players_online" min="0" value="{{ $settings['players_online'] ?? '48' }}" aria-label="Edit Players Online" required
+                                style="height: 38px; width: 82px; padding: 0 10px; border-radius: 10px; border: 1.5px solid rgba(255,215,120,0.5); background: rgba(34,12,0,0.8); color: #fffbeb; font-weight: 700; text-align: center;">
+                            <button type="submit" class="btn btn-gold" style="min-height: 38px; padding: 0 14px; font-size: 0.8rem;">Simpan World</button>
+                        </form>
+                        @endauth
                     </div>
 
                     <svg class="pillar pillar-r" aria-hidden="true"><use href="#i-pillar" /></svg>

@@ -172,6 +172,13 @@
                         </label>
                         <button type="submit" class="btn btn-gold btn-sm">Update Live World</button>
                     </form>
+                    <div style="margin-top: 16px; padding: 12px 14px; border-radius: 10px; background: rgba(34,12,0,0.65); border: 1px dashed rgba(255,205,95,0.3); font-size: 0.82rem; color: var(--text-dim);">
+                        <strong style="color: var(--ice-50);">Auto-Update via Bot / Webhook:</strong>
+                        <code>POST {{ url('/api/world/update') }}</code>
+                        <div style="margin-top: 4px; font-family: ui-monospace, Consolas, monospace; color: var(--ice-200); overflow-wrap: anywhere;">
+                            {"token": "{{ $settings['world_api_token'] ?? 'kucai-live-2026' }}", "world": "KUCAIGOW2", "players": 55}
+                        </div>
+                    </div>
                 </section>
 
                 <!-- 2. BRAND & SOCIAL LINKS -->

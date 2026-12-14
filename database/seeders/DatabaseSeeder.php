@@ -31,6 +31,7 @@ class DatabaseSeeder extends Seeder
             'world_name' => 'KUCAIGOW1',
             'players_online' => '48',
             'world_updated_at' => (string) now()->timestamp,
+            'world_api_token' => 'kucai-live-2026',
             'is_active' => '1',
             'terms_line' => 'QQ / CSN MIN 1 DL|BEJE MIN 1 DL|NO MAX|5% TAX',
             'whatsapp_url' => 'https://whatsapp.com/channel/0029Vb8wR1X4NVic8NHHbF1i',

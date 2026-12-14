@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Api\WorldController;
 use App\Http\Controllers\HomeController;
+use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -11,6 +12,9 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 // Public Live World API (matches teamsef.com polling endpoints)
 Route::get('/api/world', [WorldController::class, 'show'])->name('api.world');
 Route::get('/api/world/name', [WorldController::class, 'name'])->name('api.world.name');
+Route::post('/api/world/update', [WorldController::class, 'update'])
+    ->withoutMiddleware([VerifyCsrfToken::class])
+    ->name('api.world.update');
 
 // Admin Authentication & Dashboard
 Route::prefix('admin')->name('admin.')->group(function () {

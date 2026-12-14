@@ -76,4 +76,25 @@ class TeamKucaiTest extends TestCase
                 'is_active' => true,
             ]);
     }
+
+    public function test_world_webhook_api_updates_world_with_valid_token(): void
+    {
+        $this->postJson('/api/world/update', [
+            'token' => 'wrong-token',
+            'world' => 'HACKED',
+        ])->assertStatus(401);
+
+        $this->postJson('/api/world/update', [
+            'token' => 'kucai-live-2026',
+            'world' => 'kucainew2',
+            'players' => 91,
+        ])->assertStatus(200)
+            ->assertJson([
+                'ok' => true,
+                'world' => 'KUCAINEW2',
+                'players' => 91,
+            ]);
+
+        $this->get('/api/world/name')->assertSee('KUCAINEW2');
+    }
 }
