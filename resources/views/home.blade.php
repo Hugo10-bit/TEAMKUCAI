@@ -23,15 +23,22 @@
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <defs>
             <symbol id="i-cube" viewBox="0 0 100 100">
-                <polygon points="50,6 90,28 50,50 10,28" fill="rgba(255,235,140,.65)" />
-                <polygon points="10,28 50,50 50,94 10,72" fill="rgba(245,155,20,.55)" />
-                <polygon points="90,28 50,50 50,94 90,72" fill="rgba(190,82,0,.62)" />
-                <g stroke="rgba(255,240,175,.58)" stroke-width="1.2" fill="none">
-                    <path d="M30 17 L70 39 M70 17 L30 39 M30 39 V83 M70 39 V83 M10 50 L50 72 L90 50" />
-                </g>
-                <polygon points="50,6 90,28 90,72 50,94 10,72 10,28" fill="none" stroke="#ffe799" stroke-width="2.4" stroke-linejoin="round" />
-                <path d="M50 50 V94 M10 28 L50 50 L90 28" stroke="#ffe799" stroke-width="1.6" fill="none" />
-                <circle cx="34" cy="24" r="3" fill="#fff" opacity=".95" />
+                <!-- Golden-Yellow Diamond Lock -->
+                <polygon points="24,16 76,16 94,40 6,40" fill="rgba(255,244,168,.88)" />
+                <polygon points="6,40 94,40 50,90" fill="rgba(245,168,12,.82)" />
+                <!-- Inner crystal facets -->
+                <polygon points="24,16 38,40 50,16" fill="rgba(255,255,230,.55)" />
+                <polygon points="50,16 62,40 76,16" fill="rgba(255,220,75,.45)" />
+                <polygon points="38,40 62,40 50,90" fill="rgba(255,205,40,.52)" />
+                <polygon points="6,40 38,40 50,90" fill="rgba(218,118,0,.42)" />
+                <polygon points="62,40 94,40 50,90" fill="rgba(195,92,0,.48)" />
+                <path d="M24 16 L38 40 L50 16 L62 40 L76 16 M38 40 L50 90 L62 40 M6 40 H94" stroke="rgba(255,252,220,.75)" stroke-width="1.6" fill="none" />
+                <polygon points="24,16 76,16 94,40 50,90 6,40" fill="none" stroke="#fff4b8" stroke-width="2.6" stroke-linejoin="round" />
+                <!-- Keyhole -->
+                <circle cx="50" cy="49" r="7.5" fill="#5c2100" stroke="#ffe066" stroke-width="1.4" />
+                <rect x="46.2" y="53" width="7.6" height="15" rx="2.2" fill="#5c2100" stroke="#ffe066" stroke-width="1.2" />
+                <!-- Specular highlight -->
+                <circle cx="31" cy="27" r="3" fill="#ffffff" opacity=".95" />
             </symbol>
             <symbol id="i-bolt" viewBox="0 0 24 24">
                 <polygon points="13.5,1.5 4.5,13.5 11.2,13.5 9.8,22.5 19.5,10.2 12.8,10.2" fill="#ffd43b" stroke="#fff8d6" stroke-width="1.2" stroke-linejoin="round" />
