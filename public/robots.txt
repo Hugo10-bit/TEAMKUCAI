@@ -1,2 +1,6 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /admin
+Disallow: /chat
+
+Sitemap: https://teamkucai.com/sitemap.xml

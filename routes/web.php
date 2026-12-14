@@ -10,6 +10,24 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
+Route::get('/sitemap.xml', function () {
+    $url = rtrim(url('/'), '/');
+    $lastmod = now()->toAtomString();
+    $xml = <<<XML
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>{$url}/</loc>
+        <lastmod>{$lastmod}</lastmod>
+        <changefreq>hourly</changefreq>
+        <priority>1.0</priority>
+    </url>
+</urlset>
+XML;
+
+    return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
+})->name('sitemap');
+
 // Public Live World API
 Route::get('/api/world', [WorldController::class, 'show'])->name('api.world');
 Route::get('/api/world/name', [WorldController::class, 'name'])->name('api.world.name');

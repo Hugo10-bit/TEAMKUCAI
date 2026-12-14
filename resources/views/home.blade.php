@@ -4,13 +4,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <meta name="description" content="{{ $brandName }} — Since {{ $settings['since_year'] ?? '2025' }}">
-    <meta name="keywords" content="{{ $brandName }}, BJ, QQ, CSN, Blackjack, Growtopia, Trusted Team">
+    <meta name="description" content="{{ $brandName }} — Official Growtopia BEJE CANE, QQ &amp; CSN Live World, Events, and Fair Play Rules Since {{ $settings['since_year'] ?? '2025' }}.">
+    <meta name="keywords" content="{{ $brandName }}, TEAMKUCAI, teamkucai.com, BEJE CANE, Blackjack Growtopia, QQ, CSN, Live World Growtopia, Trusted Team">
     <meta name="author" content="{{ $brandName }}">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="{{ url('/') }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ $brandName }}">
+    <meta property="og:title" content="{{ $brandName }} — Official Live World &amp; Events">
+    <meta property="og:description" content="{{ $brandName }} — Official Growtopia BEJE CANE, QQ &amp; CSN Live World, Events, and Fair Play Rules Since {{ $settings['since_year'] ?? '2025' }}.">
+    <meta property="og:url" content="{{ url('/') }}">
+    <meta property="og:image" content="{{ asset('images/teamkucai-logo.jpg') }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $brandName }} — Official Live World &amp; Events">
+    <meta name="twitter:description" content="{{ $brandName }} — Official Growtopia BEJE CANE Live World, Events &amp; Rules.">
+    <meta name="twitter:image" content="{{ asset('images/teamkucai-logo.jpg') }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#2b1000">
     <link rel="icon" type="image/jpeg" href="{{ asset('images/teamkucai-logo.jpg') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/teamkucai-logo.jpg') }}">
     <title>{{ $brandName }} — Since {{ $settings['since_year'] ?? '2025' }}</title>
+
+    @php
+        $jsonLd = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'WebSite',
+                    'name' => $brandName,
+                    'alternateName' => ['TEAMKUCAI', 'Team Kucai', 'teamkucai.com'],
+                    'url' => url('/'),
+                ],
+                [
+                    '@type' => 'Organization',
+                    'name' => $brandName,
+                    'url' => url('/'),
+                    'logo' => asset('images/teamkucai-logo.jpg'),
+                    'sameAs' => array_values(array_filter([
+                        $settings['whatsapp_url'] ?? null,
+                        $settings['tiktok_url'] ?? null,
+                    ])),
+                ],
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
