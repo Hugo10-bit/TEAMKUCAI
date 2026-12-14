@@ -4,26 +4,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <meta name="description" content="{{ $brandName }} — Official Growtopia BEJE CANE, QQ &amp; CSN Live World, Events, and Fair Play Rules Since {{ $settings['since_year'] ?? '2025' }}.">
-    <meta name="keywords" content="{{ $brandName }}, TEAMKUCAI, teamkucai.com, BEJE CANE, Blackjack Growtopia, QQ, CSN, Live World Growtopia, Trusted Team">
+    <meta name="description" content="{{ $brandName }} — Platform terpercaya komunitas Growtopia BEJE CANE, QQ &amp; CSN dengan Live World real-time, event hadiah spesial, aturan permainan adil, dan layanan aktif 24/7.">
+    <meta name="keywords" content="{{ $brandName }}, TEAMKUCAI, teamkucai.com, Team Kucai, BEJE CANE, Blackjack Growtopia, QQ, CSN, Live World Growtopia, Kucai Growtopia">
     <meta name="author" content="{{ $brandName }}">
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <link rel="canonical" href="{{ url('/') }}">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <link rel="canonical" href="https://teamkucai.com/">
+    @if(env('GOOGLE_SITE_VERIFICATION'))
+    <meta name="google-site-verification" content="{{ env('GOOGLE_SITE_VERIFICATION') }}">
+    @endif
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
     <meta property="og:site_name" content="{{ $brandName }}">
-    <meta property="og:title" content="{{ $brandName }} — Official Live World &amp; Events">
-    <meta property="og:description" content="{{ $brandName }} — Official Growtopia BEJE CANE, QQ &amp; CSN Live World, Events, and Fair Play Rules Since {{ $settings['since_year'] ?? '2025' }}.">
-    <meta property="og:url" content="{{ url('/') }}">
-    <meta property="og:image" content="{{ asset('images/teamkucai-logo.jpg') }}">
+    <meta property="og:title" content="{{ $brandName }}">
+    <meta property="og:description" content="{{ $brandName }} — Platform terpercaya komunitas Growtopia BEJE CANE, QQ &amp; CSN dengan Live World real-time, event hadiah spesial, dan aturan permainan adil.">
+    <meta property="og:url" content="https://teamkucai.com/">
+    <meta property="og:image" content="https://teamkucai.com/images/teamkucai-logo.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ $brandName }} — Official Live World &amp; Events">
-    <meta name="twitter:description" content="{{ $brandName }} — Official Growtopia BEJE CANE Live World, Events &amp; Rules.">
-    <meta name="twitter:image" content="{{ asset('images/teamkucai-logo.jpg') }}">
+    <meta name="twitter:title" content="{{ $brandName }}">
+    <meta name="twitter:description" content="{{ $brandName }} — Platform terpercaya komunitas Growtopia BEJE CANE, QQ &amp; CSN dengan Live World real-time &amp; event spesial.">
+    <meta name="twitter:image" content="https://teamkucai.com/images/teamkucai-logo.jpg">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#2b1000">
-    <link rel="icon" type="image/jpeg" href="{{ asset('images/teamkucai-logo.jpg') }}">
-    <link rel="apple-touch-icon" href="{{ asset('images/teamkucai-logo.jpg') }}">
-    <title>{{ $brandName }} — Since {{ $settings['since_year'] ?? '2025' }}</title>
+    <link rel="shortcut icon" type="image/jpeg" href="{{ asset('images/teamkucai-logo.jpg') }}">
+    <link rel="icon" type="image/jpeg" sizes="512x512" href="{{ asset('images/teamkucai-logo.jpg') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('images/teamkucai-logo.jpg') }}">
+    <title>{{ $brandName }}</title>
 
     @php
         $jsonLd = [
@@ -33,13 +38,13 @@
                     '@type' => 'WebSite',
                     'name' => $brandName,
                     'alternateName' => ['TEAMKUCAI', 'Team Kucai', 'teamkucai.com'],
-                    'url' => url('/'),
+                    'url' => 'https://teamkucai.com/',
                 ],
                 [
                     '@type' => 'Organization',
                     'name' => $brandName,
-                    'url' => url('/'),
-                    'logo' => asset('images/teamkucai-logo.jpg'),
+                    'url' => 'https://teamkucai.com/',
+                    'logo' => 'https://teamkucai.com/images/teamkucai-logo.jpg',
                     'sameAs' => array_values(array_filter([
                         $settings['whatsapp_url'] ?? null,
                         $settings['tiktok_url'] ?? null,
