@@ -84,6 +84,10 @@
             color: var(--text-dim);
         }
         .auth-back:hover { color: var(--ice-50); }
+        @media (max-width: 480px) {
+            .auth-card { padding: 24px 18px; }
+            .field input { font-size: 16px; }
+        }
     </style>
 </head>
 

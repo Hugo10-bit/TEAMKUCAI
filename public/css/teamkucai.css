@@ -1895,3 +1895,84 @@ a.yt-card:hover { transform: translateY(-3px); }
     text-shadow: 0 2px 0 #5c0a0a;
     box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 4px 0 #5c0a0a, 0 0 18px rgba(255, 75, 95, 0.4);
 }
+
+/* =========================================================
+   Mobile Polish & Safe-Area Responsiveness (<= 768px / 480px)
+   ========================================================= */
+.inline-world-form {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(255, 215, 120, 0.35);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    align-items: center;
+}
+.inline-world-form input[name="world_name"] {
+    height: 40px;
+    width: 170px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1.5px solid #ffd86b;
+    background: rgba(34, 12, 0, 0.8);
+    color: #fffbeb;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.inline-world-form input[name="players_online"] {
+    height: 40px;
+    width: 82px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(255, 215, 120, 0.5);
+    background: rgba(34, 12, 0, 0.8);
+    color: #fffbeb;
+    font-weight: 700;
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    .hero { padding: 24px 14px 56px; min-height: auto; }
+    .metal-sm { font-size: clamp(2rem, 9.5vw, 3rem); }
+    .metal-lg { font-size: clamp(3.4rem, 18.5vw, 5.2rem); }
+    .world-block { margin-top: 24px; }
+    .world-panel { padding: 22px 14px 18px; border-radius: 18px; }
+    .world-name { font-size: clamp(1.8rem, 9.5vw, 2.8rem); }
+    .section { padding: 48px 0; }
+    .section-head { margin-bottom: 24px; }
+    .event-claim-wrap { padding: 16px 14px; }
+    .claim-box { padding: 14px; font-size: 0.9rem; }
+    .yt-card { padding: 22px 16px; gap: 14px; }
+    .yt-logo { width: 62px; height: 62px; border-radius: 16px; }
+    .yt-logo svg { width: 34px; height: 34px; }
+    .footer { padding: 36px 0 calc(116px + env(safe-area-inset-bottom, 0px)); }
+    .chat-drawer { width: 100vw; height: 100dvh; border-left: 0; }
+    .chat-drawer-body { padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px)); }
+    .chat-field input, .chat-send-form input { font-size: 16px; }
+}
+
+@media (max-width: 440px) {
+    .hero-cta { width: 100%; }
+    .hero-cta .btn { width: 100%; }
+    .world-actions { flex-direction: column; width: 100%; }
+    .players-chip, .copy-btn { width: 100%; justify-content: center; }
+    .inline-world-form input[name="world_name"] { width: 100%; font-size: 16px; }
+    .inline-world-form input[name="players_online"] { width: 100%; font-size: 16px; }
+    .inline-world-form button { width: 100%; }
+    .yt-card .btn { width: 100%; }
+    .rule-head { gap: 10px; }
+    .rule-head h3 { font-size: 1.2rem; }
+    .rule-list li { font-size: 0.9rem; gap: 8px; }
+    .rr { font-size: 0.7rem; padding: 3px 8px; }
+    .chat-fab-stack {
+        right: 10px;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        gap: 8px;
+    }
+    .chat-fab { height: 40px; padding: 0 14px; font-size: 0.74rem; gap: 7px; }
+    .chat-fab svg { width: 15px; height: 15px; }
+    .tk-modal { padding: 20px 16px 16px; }
+    .tk-modal-actions { grid-template-columns: 1fr; }
+}

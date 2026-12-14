@@ -109,6 +109,37 @@
             background: rgba(34, 12, 0, 0.72);
             border: 1px solid rgba(255, 205, 95, 0.3);
             color: var(--ice-200);
+            white-space: nowrap;
+        }
+        @media (max-width: 760px) {
+            .navbar {
+                height: auto;
+                min-height: 64px;
+                padding: 10px 14px;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .nav-actions {
+                width: 100%;
+                margin-left: 0;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                gap: 8px;
+            }
+            .adm-main { padding: 20px 0 56px; }
+            .adm-card { padding: 18px 14px; }
+            .adm-card h2 {
+                flex-direction: column;
+                align-items: flex-start;
+                font-size: 1.1rem;
+                gap: 8px;
+            }
+            .adm-row { grid-template-columns: 1fr; gap: 12px; }
+            .adm-field input, .adm-field select { font-size: 16px; height: 44px; }
+            .adm-item { flex-direction: column; align-items: stretch; }
+            .adm-item form, .adm-item form button { width: 100%; }
+            .adm-card > form > button[type="submit"] { width: 100%; min-height: 44px; }
+            .api-pill { font-size: 0.72rem; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
         }
     </style>
 </head>
