@@ -110,6 +110,22 @@
             <li><a href="#socials" data-i18n="nav-socials">Socials</a></li>
         </ul>
         <div class="nav-actions">
+            @if(auth()->check() && auth()->user()->isAdmin())
+                <a href="{{ route('admin.dashboard') }}" class="nav-login-btn" id="nav-login-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    <span>ADMIN</span>
+                </a>
+            @elseif(auth()->check())
+                <button type="button" class="nav-login-btn" id="nav-login-btn" data-open-chat="private">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    <span data-i18n="nav-account">Account</span>
+                </button>
+            @else
+                <button type="button" class="nav-login-btn" id="nav-login-btn" data-open-chat="private">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+                    <span data-i18n="nav-login">Login</span>
+                </button>
+            @endif
             <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Toggle language">
                 <span class="lang-text">EN</span>
             </button>
@@ -376,24 +392,7 @@
         </div>
     </footer>
 
-    <!-- Floating Chat Buttons (bottom-right) -->
-    <div class="chat-fab-stack" id="chat-fab-stack">
-        <button type="button" class="chat-fab" data-open-chat="private">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-            </svg>
-            <span>CHAT PRIVAT {{ $brandName }}</span>
-        </button>
-        <button type="button" class="chat-fab" data-open-chat="public">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-            </svg>
-            <span>CHAT PUBLIK</span>
-        </button>
-    </div>
-
-    <!-- Smooth Slide-Over Chat Drawer -->
+    <!-- Smooth Slide-Over Account / Auth Drawer -->
     <div class="chat-backdrop" id="chat-backdrop"></div>
     <aside class="chat-drawer" id="chat-drawer" aria-hidden="true">
         <div class="chat-drawer-head">

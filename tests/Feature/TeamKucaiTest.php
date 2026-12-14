@@ -32,8 +32,9 @@ class TeamKucaiTest extends TestCase
         $response->assertSee('Max Gems 11');
         $response->assertSee('GRUP WA KUCAI');
         $response->assertSee('@TEAMKUCAI');
-        $response->assertSee('CHAT PRIVAT TEAMKUCAI');
-        $response->assertSee('CHAT PUBLIK');
+        $response->assertSee('nav-login-btn');
+        $response->assertDontSee('CHAT PRIVAT TEAMKUCAI');
+        $response->assertDontSee('CHAT PUBLIK');
         $response->assertDontSee('OUR PARTNERS');
         $response->assertDontSee('BGL Store');
         $response->assertDontSee('Youtube Live');

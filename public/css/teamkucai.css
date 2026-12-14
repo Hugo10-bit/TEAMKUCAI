@@ -449,6 +449,33 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 }
 .lang-toggle:hover { border-color: var(--ice-200); background: rgba(217, 99, 0, 0.55); }
 
+.nav-login-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 10px;
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #3a1800;
+    background: linear-gradient(180deg, #fff1a6 0%, var(--gold) 50%, var(--gold-deep) 100%);
+    border: 2px solid #fff8d6;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6), 0 3px 0 var(--gold-shadow), 0 0 16px rgba(255, 205, 45, 0.35);
+    transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+    white-space: nowrap;
+}
+.nav-login-btn svg { width: 15px; height: 15px; flex: none; }
+.nav-login-btn:hover { transform: translateY(-1px); filter: brightness(1.07); }
+.nav-login-btn:active { transform: translateY(1px); }
+@media (max-width: 440px) {
+    .nav-login-btn { height: 38px; padding: 0 10px; font-size: 0.74rem; gap: 5px; }
+    .nav-login-btn svg { width: 14px; height: 14px; }
+}
+
 .nav-toggle {
     display: none;
     width: 44px;
@@ -1947,7 +1974,7 @@ a.yt-card:hover { transform: translateY(-3px); }
     .yt-card { padding: 22px 16px; gap: 14px; }
     .yt-logo { width: 62px; height: 62px; border-radius: 16px; }
     .yt-logo svg { width: 34px; height: 34px; }
-    .footer { padding: 36px 0 calc(116px + env(safe-area-inset-bottom, 0px)); }
+    .footer { padding: 36px 0 32px; }
     .chat-drawer { width: 100vw; height: 100dvh; border-left: 0; }
     .chat-drawer-body { padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px)); }
     .chat-field input, .chat-send-form input { font-size: 16px; }
