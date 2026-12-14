@@ -674,6 +674,9 @@
                 });
                 if (!ok) return;
             }
+            const submitBtn = loginForm.querySelector('button[type="submit"]');
+            if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'MEMPROSES...'; }
+            await new Promise(r => setTimeout(r, 750));
             const fd = new FormData(loginForm);
             try {
                 const res = await fetch('/chat/login', {
@@ -697,13 +700,15 @@
                 loginForm.reset();
                 if (data.user && data.user.is_admin && data.redirect_url) {
                     notify('Login Owner berhasil! Mengarahkan ke Admin Panel...');
-                    setTimeout(() => { window.location.href = data.redirect_url; }, 450);
+                    setTimeout(() => { window.location.href = data.redirect_url; }, 850);
                     return;
                 }
                 updateView();
                 notify('Login berhasil! Selamat datang kembali.');
             } catch (_) {
                 showError('Koneksi gagal. Coba lagi.');
+            } finally {
+                if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'MASUK'; }
             }
         });
 
@@ -718,6 +723,10 @@
                 });
                 if (!ok) return;
             }
+            const submitBtn = regForm.querySelector('button[type="submit"]');
+            const origHtml = submitBtn ? submitBtn.innerHTML : '';
+            if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'MEMPROSES...'; }
+            await new Promise(r => setTimeout(r, 750));
             const fd = new FormData(regForm);
             try {
                 const res = await fetch('/chat/register', {
@@ -744,6 +753,8 @@
                 notify('Pendaftaran berhasil! Akun kamu sudah aktif.');
             } catch (_) {
                 showError('Koneksi gagal. Coba lagi.');
+            } finally {
+                if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origHtml; }
             }
         });
 
@@ -757,6 +768,9 @@
                 });
                 if (!ok) return;
             }
+            logoutBtn.disabled = true;
+            logoutBtn.textContent = 'Keluar...';
+            await new Promise(r => setTimeout(r, 750));
             try {
                 await fetch('/chat/logout', {
                     method: 'POST',

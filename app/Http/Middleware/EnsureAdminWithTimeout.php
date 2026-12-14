@@ -10,9 +10,9 @@ use Symfony\Component\HttpFoundation\Response;
 class EnsureAdminWithTimeout
 {
     /**
-     * Idle session timeout in seconds (default 15 minutes).
+     * Absolute admin session lifetime in seconds (7 days = 604800s).
      */
-    public const TIMEOUT_SECONDS = 900;
+    public const TIMEOUT_SECONDS = 604800;
 
     public function handle(Request $request, Closure $next): Response
     {
@@ -27,19 +27,23 @@ class EnsureAdminWithTimeout
         }
 
         $timeout = (int) env('ADMIN_SESSION_TIMEOUT_SECONDS', self::TIMEOUT_SECONDS);
-        $lastActivity = (int) $request->session()->get('admin_last_activity', 0);
         $now = now()->timestamp;
+        $expiresAt = (int) $request->session()->get('admin_expires_at', 0);
 
-        if ($lastActivity > 0 && ($now - $lastActivity) > $timeout) {
+        // Initialize once if missing (never reset on subsequent requests)
+        if ($expiresAt <= 0) {
+            $expiresAt = $now + $timeout;
+            $request->session()->put('admin_expires_at', $expiresAt);
+        }
+
+        if ($now >= $expiresAt) {
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
 
             return redirect()->route('admin.login')
-                ->withErrors(['email' => 'Sesi login kamu habis (timeout). Silakan login kembali.']);
+                ->withErrors(['email' => 'Sesi login 7 hari kamu sudah habis. Silakan login kembali.']);
         }
-
-        $request->session()->put('admin_last_activity', $now);
 
         $response = $next($request);
 

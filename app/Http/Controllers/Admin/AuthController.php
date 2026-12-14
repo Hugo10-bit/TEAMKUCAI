@@ -63,10 +63,11 @@ class AuthController extends Controller
 
         RateLimiter::clear($throttleKey);
 
-        // Never use remember-me cookie for admin; require fresh login after logout/timeout
+        // Never use remember-me cookie for admin; require fresh login after logout/7-day expiry
         Auth::login($user, false);
         $request->session()->regenerate();
-        $request->session()->put('admin_last_activity', now()->timestamp);
+        $timeout = (int) env('ADMIN_SESSION_TIMEOUT_SECONDS', \App\Http\Middleware\EnsureAdminWithTimeout::TIMEOUT_SECONDS);
+        $request->session()->put('admin_expires_at', now()->timestamp + $timeout);
 
         return redirect()
             ->intended(route('admin.dashboard'))

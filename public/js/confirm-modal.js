@@ -88,7 +88,14 @@
 
         if (ok) {
             form.dataset.confirmed = '1';
-            form.submit();
+            const submitBtn = form.querySelector('button[type="submit"]');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.dataset.origText = submitBtn.textContent;
+                submitBtn.textContent = 'Memproses...';
+                submitBtn.style.opacity = '0.75';
+            }
+            setTimeout(() => form.submit(), 750);
         }
     });
 })();

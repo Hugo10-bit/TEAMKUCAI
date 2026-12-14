@@ -125,7 +125,7 @@
             <span>ADMIN<b>PANEL</b></span>
         </a>
         <div class="nav-actions">
-            <span class="api-pill" id="session-countdown" title="Sesi otomatis habis jika tidak aktif">Sesi: 15:00</span>
+            <span class="api-pill" id="session-countdown" title="Otomatis logout setelah 7 hari">Sesi: 7h 00j 00m 00d</span>
             <a href="{{ route('home') }}" class="btn btn-ice btn-sm">Lihat Website</a>
             <form method="POST" action="{{ route('admin.logout') }}"
                   data-confirm-title="Konfirmasi Logout"
@@ -379,26 +379,27 @@
     </main>
     <script>
         (function () {
-            const timeoutSec = {{ (int) env('ADMIN_SESSION_TIMEOUT_SECONDS', 900) }};
-            let remaining = timeoutSec;
+            const expiresAt = {{ (int) session('admin_expires_at', now()->timestamp + 604800) }};
             const el = document.getElementById('session-countdown');
 
             const format = (s) => {
-                const m = Math.floor(s / 60);
-                const r = s % 60;
-                return `Sesi: ${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+                const days = Math.floor(s / 86400);
+                const hours = Math.floor((s % 86400) / 3600);
+                const mins = Math.floor((s % 3600) / 60);
+                const secs = s % 60;
+                return `Sesi: ${days}h ${String(hours).padStart(2, '0')}j ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}d`;
             };
 
-            const resetTimer = () => { remaining = timeoutSec; };
-            ['click', 'keydown', 'mousemove'].forEach(evt => document.addEventListener(evt, resetTimer, { passive: true }));
-
-            setInterval(() => {
-                remaining = Math.max(0, remaining - 1);
+            const tick = () => {
+                const remaining = Math.max(0, expiresAt - Math.floor(Date.now() / 1000));
                 if (el) el.textContent = format(remaining);
                 if (remaining <= 0) {
                     window.location.href = "{{ route('admin.login') }}";
                 }
-            }, 1000);
+            };
+
+            tick();
+            setInterval(tick, 1000);
         })();
     </script>
 

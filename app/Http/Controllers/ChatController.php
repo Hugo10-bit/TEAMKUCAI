@@ -114,7 +114,8 @@ class ChatController extends Controller
         Auth::login($user, false);
         $request->session()->regenerate();
         if ($user->isAdmin()) {
-            $request->session()->put('admin_last_activity', now()->timestamp);
+            $timeout = (int) env('ADMIN_SESSION_TIMEOUT_SECONDS', \App\Http\Middleware\EnsureAdminWithTimeout::TIMEOUT_SECONDS);
+            $request->session()->put('admin_expires_at', now()->timestamp + $timeout);
             $request->session()->flash('status', 'Login berhasil! Selamat datang di Admin Panel.');
         }
 

@@ -74,8 +74,8 @@ class TeamKucaiTest extends TestCase
             ->assertSee('Live World & Players Online', false);
         $this->assertStringContainsString('no-store', (string) $dashboard->headers->get('Cache-Control'));
 
-        // Simulate idle session timeout (> 900s ago)
-        $this->withSession(['admin_last_activity' => now()->subMinutes(20)->timestamp])
+        // Simulate 7-day absolute session expiry
+        $this->withSession(['admin_expires_at' => now()->subSecond()->timestamp])
             ->get('/admin')
             ->assertRedirect('/admin/login');
 
