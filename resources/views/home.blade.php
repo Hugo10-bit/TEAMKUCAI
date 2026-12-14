@@ -9,7 +9,7 @@
     <meta name="author" content="{{ $brandName }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#2b1000">
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/teamkucai-logo.svg') }}">
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/teamkucai-logo.jpg') }}">
     <title>{{ $brandName }} — Since {{ $settings['since_year'] ?? '2025' }}</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -100,7 +100,7 @@
 
     <nav class="navbar" id="navbar">
         <a href="#hero" class="nav-logo" aria-label="{{ $brandName }} home">
-            <img src="{{ asset('images/teamkucai-logo.svg') }}" alt="" class="nav-logo-img">
+            <img src="{{ asset('images/teamkucai-logo.jpg') }}" alt="" class="nav-logo-img">
             <span>{{ $settings['brand_prefix'] ?? 'TEAM' }}<b>{{ $settings['brand_suffix'] ?? 'KUCAI' }}</b></span>
         </a>
         <ul class="nav-links" id="nav-links">
@@ -375,7 +375,7 @@
     <footer class="footer" id="footer">
         <div class="container footer-inner">
             <div class="footer-brand">
-                <img src="{{ asset('images/teamkucai-logo.svg') }}" alt="{{ $brandName }} Logo" class="footer-logo">
+                <img src="{{ asset('images/teamkucai-logo.jpg') }}" alt="{{ $brandName }} Logo" class="footer-logo">
                 <div>
                     <div class="footer-name">{{ $settings['brand_prefix'] ?? 'TEAM' }}<b>{{ $settings['brand_suffix'] ?? 'KUCAI' }}</b></div>
                     <div class="footer-tagline" data-i18n="footer-tagline">Since {{ $settings['since_year'] ?? '2025' }}</div>
@@ -398,10 +398,10 @@
         <div class="chat-drawer-head">
             <span class="live-pip"></span>
             <div>
-                <div class="chat-drawer-title" id="chat-drawer-title">{{ $brandName }} CHAT PRIVAT</div>
-                <div class="chat-drawer-sub">Khusus member</div>
+                <div class="chat-drawer-title" id="chat-drawer-title">AKUN {{ $brandName }}</div>
+                <div class="chat-drawer-sub">Member &amp; Admin</div>
             </div>
-            <button type="button" class="chat-close" id="chat-close" aria-label="Tutup chat">✕</button>
+            <button type="button" class="chat-close" id="chat-close" aria-label="Tutup">✕</button>
         </div>
 
         <div class="chat-drawer-body">
@@ -413,8 +413,8 @@
                         <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                     </svg>
                 </div>
-                <h3>Chat khusus member</h3>
-                <p class="chat-auth-desc">Masuk atau buat akun gratis dengan nomor WhatsApp kamu untuk membaca dan mengirim pesan.</p>
+                <h3>Masuk ke {{ $brandName }}</h3>
+                <p class="chat-auth-desc">Masuk atau buat akun gratis menggunakan nomor WhatsApp kamu untuk mengakses layanan member {{ $brandName }}.</p>
 
                 <div class="chat-seg" id="chat-seg" data-mode="login">
                     <span class="chat-seg-indicator" aria-hidden="true"></span>
@@ -457,7 +457,7 @@
                         </svg>
                         <span>LANJUT</span>
                     </button>
-                    <p class="chat-foot-note">Satu akun per nomor WhatsApp. Nomormu tampil di chat dengan 2 digit disembunyikan.</p>
+                    <p class="chat-foot-note">Satu akun per nomor WhatsApp. Data kamu dijaga aman oleh {{ $brandName }}.</p>
                 </form>
             </div>
 

@@ -639,9 +639,7 @@
 
         const openDrawer = (channel) => {
             activeChannel = channel === 'public' ? 'public' : 'private';
-            titleEl.textContent = activeChannel === 'private'
-                ? `${brandName} CHAT PRIVAT`
-                : 'CHAT PUBLIK';
+            titleEl.textContent = `AKUN ${brandName}`;
             clearError();
             backdrop.classList.add('open');
             drawer.classList.add('open');

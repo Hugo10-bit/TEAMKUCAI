@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Login — TEAMKUCAI</title>
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/teamkucai-logo.svg') }}">
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/teamkucai-logo.jpg') }}">
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/teamkucai.css') }}">
     <style>
@@ -100,7 +100,7 @@
     <main class="auth-wrap">
         <div class="panel auth-card">
             <div class="auth-head">
-                <img src="{{ asset('images/teamkucai-logo.svg') }}" alt="TEAMKUCAI">
+                <img src="{{ asset('images/teamkucai-logo.jpg') }}" alt="TEAMKUCAI">
                 <h1>ADMIN PANEL</h1>
                 <p>Masuk untuk mengatur Live World & konten website</p>
             </div>

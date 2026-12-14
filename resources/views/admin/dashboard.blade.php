@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard — TEAMKUCAI</title>
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/teamkucai-logo.svg') }}">
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/teamkucai-logo.jpg') }}">
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Russo+One&family=Silkscreen&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/teamkucai.css') }}">
     <style>
@@ -152,11 +152,10 @@
 
     <nav class="navbar">
         <a href="{{ route('home') }}" class="nav-logo">
-            <img src="{{ asset('images/teamkucai-logo.svg') }}" alt="" class="nav-logo-img">
+            <img src="{{ asset('images/teamkucai-logo.jpg') }}" alt="" class="nav-logo-img">
             <span>ADMIN<b>PANEL</b></span>
         </a>
         <div class="nav-actions">
-            <span class="api-pill" id="session-countdown" title="Otomatis logout setelah 7 hari">Sesi: 7h 00j 00m 00d</span>
             <a href="{{ route('home') }}" class="btn btn-ice btn-sm">Lihat Website</a>
             <form method="POST" action="{{ route('admin.logout') }}"
                   data-confirm-title="Konfirmasi Logout"
@@ -411,26 +410,11 @@
     <script>
         (function () {
             const expiresAt = {{ (int) session('admin_expires_at', now()->timestamp + 604800) }};
-            const el = document.getElementById('session-countdown');
-
-            const format = (s) => {
-                const days = Math.floor(s / 86400);
-                const hours = Math.floor((s % 86400) / 3600);
-                const mins = Math.floor((s % 3600) / 60);
-                const secs = s % 60;
-                return `Sesi: ${days}h ${String(hours).padStart(2, '0')}j ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}d`;
-            };
-
-            const tick = () => {
-                const remaining = Math.max(0, expiresAt - Math.floor(Date.now() / 1000));
-                if (el) el.textContent = format(remaining);
-                if (remaining <= 0) {
+            setInterval(() => {
+                if (Math.floor(Date.now() / 1000) >= expiresAt) {
                     window.location.href = "{{ route('admin.login') }}";
                 }
-            };
-
-            tick();
-            setInterval(tick, 1000);
+            }, 5000);
         })();
     </script>
 
