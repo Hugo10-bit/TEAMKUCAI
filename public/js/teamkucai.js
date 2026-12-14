@@ -666,6 +666,14 @@
         loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             clearError();
+            if (typeof window.tkConfirm === 'function') {
+                const ok = await window.tkConfirm({
+                    title: 'Konfirmasi Masuk',
+                    message: 'Lanjutkan login menggunakan akun ini?',
+                    okText: 'Ya, Masuk',
+                });
+                if (!ok) return;
+            }
             const fd = new FormData(loginForm);
             try {
                 const res = await fetch('/chat/login', {
@@ -702,6 +710,14 @@
         regForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             clearError();
+            if (typeof window.tkConfirm === 'function') {
+                const ok = await window.tkConfirm({
+                    title: 'Konfirmasi Pendaftaran',
+                    message: 'Buat akun member baru dengan nomor WhatsApp ini?',
+                    okText: 'Ya, Daftar',
+                });
+                if (!ok) return;
+            }
             const fd = new FormData(regForm);
             try {
                 const res = await fetch('/chat/register', {
@@ -732,6 +748,15 @@
         });
 
         logoutBtn.addEventListener('click', async () => {
+            if (typeof window.tkConfirm === 'function') {
+                const ok = await window.tkConfirm({
+                    title: 'Konfirmasi Keluar',
+                    message: 'Yakin ingin keluar dari akun kamu? Kamu harus login lagi untuk mengirim pesan.',
+                    okText: 'Ya, Keluar',
+                    danger: true,
+                });
+                if (!ok) return;
+            }
             try {
                 await fetch('/chat/logout', {
                     method: 'POST',

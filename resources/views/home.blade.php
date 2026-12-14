@@ -168,7 +168,11 @@
                         </div>
 
                         @if(auth()->check() && auth()->user()->isAdmin())
-                        <form method="POST" action="{{ route('admin.world.update') }}" style="margin-top: 16px; padding-top: 14px; border-top: 1px dashed rgba(255,215,120,0.35); display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center;">
+                        <form method="POST" action="{{ route('admin.world.update') }}"
+                              data-confirm-title="Konfirmasi Update World"
+                              data-confirm="Simpan perubahan nama world dan jumlah player sekarang?"
+                              data-confirm-ok="Ya, Simpan"
+                              style="margin-top: 16px; padding-top: 14px; border-top: 1px dashed rgba(255,215,120,0.35); display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center;">
                             @csrf
                             <input type="hidden" name="is_active" value="{{ ($settings['is_active'] ?? '1') === '1' ? '1' : '0' }}">
                             <input type="text" name="world_name" value="{{ strtoupper($settings['world_name'] ?? 'KUCAIGOW1') }}" aria-label="Edit World Name" required
@@ -486,6 +490,7 @@
     </div>
 
     <script type="application/json" id="tk-config">@json($frontendConfig)</script>
+    <script src="{{ asset('js/confirm-modal.js') }}" defer></script>
     <script src="{{ asset('js/teamkucai.js') }}" defer></script>
 </body>
 

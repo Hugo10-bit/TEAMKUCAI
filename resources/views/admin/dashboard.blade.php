@@ -127,7 +127,11 @@
         <div class="nav-actions">
             <span class="api-pill" id="session-countdown" title="Sesi otomatis habis jika tidak aktif">Sesi: 15:00</span>
             <a href="{{ route('home') }}" class="btn btn-ice btn-sm">Lihat Website</a>
-            <form method="POST" action="{{ route('admin.logout') }}">
+            <form method="POST" action="{{ route('admin.logout') }}"
+                  data-confirm-title="Konfirmasi Logout"
+                  data-confirm="Kamu harus login kembali untuk masuk ke Admin Panel. Yakin ingin keluar?"
+                  data-confirm-ok="Ya, Keluar"
+                  data-confirm-danger="1">
                 @csrf
                 <button type="submit" class="btn btn-danger btn-sm">Keluar</button>
             </form>
@@ -151,7 +155,10 @@
                         <span>1. Live World & Players Online</span>
                         <span class="api-pill">API: /api/world &amp; /api/world/name</span>
                     </h2>
-                    <form method="POST" action="{{ route('admin.world.update') }}">
+                    <form method="POST" action="{{ route('admin.world.update') }}"
+                          data-confirm-title="Konfirmasi Update Live World"
+                          data-confirm="Simpan perubahan nama world, player online, dan status sekarang?"
+                          data-confirm-ok="Ya, Update">
                         @csrf
                         <input type="hidden" name="players_auto_random_present" value="1">
                         <div class="adm-row">
@@ -200,7 +207,10 @@
                 <!-- 2. BRAND & SOCIAL LINKS -->
                 <section class="panel adm-card">
                     <h2>2. Brand & Social Links</h2>
-                    <form method="POST" action="{{ route('admin.settings.update') }}">
+                    <form method="POST" action="{{ route('admin.settings.update') }}"
+                          data-confirm-title="Konfirmasi Simpan Pengaturan"
+                          data-confirm="Simpan perubahan brand dan tautan sosial media?"
+                          data-confirm-ok="Ya, Simpan">
                         @csrf
                         <div class="adm-row">
                             <div class="adm-field">
@@ -261,14 +271,21 @@
                                         <div class="adm-item-meta">Kategori: {{ $event->category_label }}</div>
                                     </div>
                                 </div>
-                                <form method="POST" action="{{ route('admin.events.destroy', $event) }}">
+                                <form method="POST" action="{{ route('admin.events.destroy', $event) }}"
+                                      data-confirm-title="Konfirmasi Hapus Event"
+                                      data-confirm="Yakin ingin menghapus event '{{ $event->title }}'?"
+                                      data-confirm-ok="Ya, Hapus"
+                                      data-confirm-danger="1">
                                     @csrf @method('DELETE')
                                     <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
                                 </form>
                             </div>
                         @endforeach
                     </div>
-                    <form method="POST" action="{{ route('admin.events.store') }}" enctype="multipart/form-data">
+                    <form method="POST" action="{{ route('admin.events.store') }}" enctype="multipart/form-data"
+                          data-confirm-title="Konfirmasi Tambah Event"
+                          data-confirm="Tambahkan event baru ini ke halaman utama?"
+                          data-confirm-ok="Ya, Tambah">
                         @csrf
                         <div class="adm-row">
                             <div class="adm-field">
@@ -298,14 +315,21 @@
                                     <strong>[{{ $rule->game_badge }}] {{ $rule->label_en }} / {{ $rule->label_id }}</strong>
                                     <div class="adm-item-meta">Outcome: {{ $rule->outcome_en }} ({{ $rule->outcome_type }})</div>
                                 </div>
-                                <form method="POST" action="{{ route('admin.rules.destroy', $rule) }}">
+                                <form method="POST" action="{{ route('admin.rules.destroy', $rule) }}"
+                                      data-confirm-title="Konfirmasi Hapus Aturan"
+                                      data-confirm="Yakin ingin menghapus aturan '{{ $rule->label_en }}'?"
+                                      data-confirm-ok="Ya, Hapus"
+                                      data-confirm-danger="1">
                                     @csrf @method('DELETE')
                                     <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
                                 </form>
                             </div>
                         @endforeach
                     </div>
-                    <form method="POST" action="{{ route('admin.rules.store') }}">
+                    <form method="POST" action="{{ route('admin.rules.store') }}"
+                          data-confirm-title="Konfirmasi Tambah Aturan"
+                          data-confirm="Tambahkan aturan permainan baru ini?"
+                          data-confirm-ok="Ya, Tambah">
                         @csrf
                         <div class="adm-row">
                             <div class="adm-field">
@@ -391,6 +415,7 @@
         }, 3500);
     </script>
     @endif
+    <script src="{{ asset('js/confirm-modal.js') }}" defer></script>
 </body>
 
 </html>

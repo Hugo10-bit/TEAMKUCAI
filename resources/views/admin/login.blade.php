@@ -111,7 +111,10 @@
                 <div class="err">{{ $errors->first() }}</div>
             @endif
 
-            <form method="POST" action="{{ route('admin.login.post') }}" autocomplete="off">
+            <form method="POST" action="{{ route('admin.login.post') }}" autocomplete="off"
+                  data-confirm-title="Konfirmasi Login Admin"
+                  data-confirm="Masuk ke Dashboard Admin TEAMKUCAI sekarang?"
+                  data-confirm-ok="Ya, Masuk">
                 @csrf
                 <div class="field">
                     <label for="email">Email atau Nomor WhatsApp Admin</label>
@@ -141,6 +144,7 @@
         }, 3800);
     </script>
     @endif
+    <script src="{{ asset('js/confirm-modal.js') }}" defer></script>
 </body>
 
 </html>
