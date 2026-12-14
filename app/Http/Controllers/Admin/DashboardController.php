@@ -30,15 +30,32 @@ class DashboardController extends Controller
     {
         $data = $request->validate([
             'world_name' => ['required', 'string', 'max:40'],
-            'players_online' => ['required', 'integer', 'min:0', 'max:9999'],
+            'players_online' => ['nullable', 'integer', 'min:0', 'max:9999'],
+            'players_auto_random' => ['nullable', 'boolean'],
+            'players_min' => ['nullable', 'integer', 'min:0', 'max:9999'],
+            'players_max' => ['nullable', 'integer', 'min:0', 'max:9999'],
             'is_active' => ['nullable', 'boolean'],
             'terms_line' => ['nullable', 'string', 'max:255'],
         ]);
 
         SiteSetting::setValue('world_name', strtoupper(trim($data['world_name'])));
-        SiteSetting::setValue('players_online', (string) $data['players_online']);
+        if (array_key_exists('players_online', $data) && $data['players_online'] !== null) {
+            SiteSetting::setValue('players_online', (string) $data['players_online']);
+        }
+        if ($request->has('players_auto_random_present')) {
+            SiteSetting::setValue('players_auto_random', $request->boolean('players_auto_random') ? '1' : '0');
+        }
+        if (isset($data['players_min'])) {
+            SiteSetting::setValue('players_min', (string) $data['players_min']);
+        }
+        if (isset($data['players_max'])) {
+            $min = (int) ($data['players_min'] ?? SiteSetting::getValue('players_min', '10'));
+            SiteSetting::setValue('players_max', (string) max($min, (int) $data['players_max']));
+        }
+
         SiteSetting::setValue('is_active', $request->boolean('is_active') ? '1' : '0');
         SiteSetting::setValue('world_updated_at', (string) now()->timestamp);
+        \Illuminate\Support\Facades\Cache::forget('teamkucai_live_players');
 
         if (isset($data['terms_line']) && trim($data['terms_line']) !== '') {
             SiteSetting::setValue('terms_line', trim($data['terms_line']));

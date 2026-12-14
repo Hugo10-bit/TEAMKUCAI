@@ -17,7 +17,7 @@ class WorldController extends Controller
 
         return response()->json([
             'world' => strtoupper($settings['world_name'] ?? 'KUCAIGOW1'),
-            'players' => (int) ($settings['players_online'] ?? 0),
+            'players' => SiteSetting::resolvedPlayersCount($settings),
             'is_active' => ($settings['is_active'] ?? '1') === '1',
             'updated_at' => $timestamp,
             'players_updated_at' => $timestamp,

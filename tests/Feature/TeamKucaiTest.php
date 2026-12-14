@@ -38,9 +38,12 @@ class TeamKucaiTest extends TestCase
         $json->assertStatus(200)
             ->assertJson([
                 'world' => 'KUCAIGOW1',
-                'players' => 48,
                 'is_active' => true,
             ]);
+
+        $players = $json->json('players');
+        $this->assertGreaterThanOrEqual(10, $players);
+        $this->assertLessThanOrEqual(30, $players);
 
         $plain = $this->get('/api/world/name');
         $plain->assertStatus(200)
@@ -63,6 +66,7 @@ class TeamKucaiTest extends TestCase
             ->post('/admin/world', [
                 'world_name' => 'kucaigow99',
                 'players_online' => 77,
+                'players_auto_random_present' => '1',
                 'is_active' => '1',
                 'terms_line' => 'QQ / CSN MIN 1 DL|BEJE MIN 1 DL|NO MAX|5% TAX',
             ])

@@ -152,20 +152,35 @@
                     </h2>
                     <form method="POST" action="{{ route('admin.world.update') }}">
                         @csrf
+                        <input type="hidden" name="players_auto_random_present" value="1">
                         <div class="adm-row">
                             <div class="adm-field">
                                 <label for="world_name">Current World Name</label>
                                 <input id="world_name" name="world_name" value="{{ $settings['world_name'] ?? 'KUCAIGOW1' }}" required>
                             </div>
                             <div class="adm-field">
-                                <label for="players_online">Players Online</label>
-                                <input id="players_online" type="number" min="0" name="players_online" value="{{ $settings['players_online'] ?? '48' }}" required>
+                                <label for="players_min">Random Min Players</label>
+                                <input id="players_min" type="number" min="0" name="players_min" value="{{ $settings['players_min'] ?? '10' }}" required>
                             </div>
+                            <div class="adm-field">
+                                <label for="players_max">Random Max Players</label>
+                                <input id="players_max" type="number" min="0" name="players_max" value="{{ $settings['players_max'] ?? '30' }}" required>
+                            </div>
+                            <div class="adm-field">
+                                <label for="players_online">Manual Players (jika random off)</label>
+                                <input id="players_online" type="number" min="0" name="players_online" value="{{ $settings['players_online'] ?? '21' }}">
+                            </div>
+                        </div>
+                        <div class="adm-row">
                             <div class="adm-field">
                                 <label for="terms_line">Terms Line (pisah dengan |)</label>
                                 <input id="terms_line" name="terms_line" value="{{ $settings['terms_line'] ?? 'QQ / CSN MIN 1 DL|BEJE MIN 1 DL|NO MAX|5% TAX' }}">
                             </div>
                         </div>
+                        <label class="adm-check">
+                            <input type="checkbox" name="players_auto_random" value="1" {{ ($settings['players_auto_random'] ?? '1') === '1' ? 'checked' : '' }}>
+                            Auto Random Players Online (acak otomatis antara Min–Max setiap 12 detik)
+                        </label>
                         <label class="adm-check">
                             <input type="checkbox" name="is_active" value="1" {{ ($settings['is_active'] ?? '1') === '1' ? 'checked' : '' }}>
                             Status Active Now (centang jika world sedang buka)

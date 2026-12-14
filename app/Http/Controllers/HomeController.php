@@ -14,6 +14,7 @@ class HomeController extends Controller
     public function index(): View
     {
         $settings = SiteSetting::allAsMap();
+        $settings['players_online'] = (string) SiteSetting::resolvedPlayersCount($settings);
 
         $brandPrefix = $settings['brand_prefix'] ?? 'TEAM';
         $brandSuffix = $settings['brand_suffix'] ?? 'KUCAI';
