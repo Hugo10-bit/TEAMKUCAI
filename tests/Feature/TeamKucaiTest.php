@@ -27,7 +27,9 @@ class TeamKucaiTest extends TestCase
         $response->assertSee('KUCAIGOW1');
         $response->assertSee('Current Events');
         $response->assertSee('Game Rules');
-        $response->assertSee('Blackjack');
+        $response->assertSee('BEJE CANE');
+        $response->assertSee('Hit Cane Different Place');
+        $response->assertSee('Max Gems 11');
         $response->assertSee('OUR PARTNERS');
         $response->assertSee('BGL Store');
     }

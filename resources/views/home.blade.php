@@ -32,6 +32,9 @@
                 <path d="M50 50 V94 M10 28 L50 50 L90 28" stroke="#ffe799" stroke-width="1.6" fill="none" />
                 <circle cx="34" cy="24" r="3" fill="#fff" opacity=".95" />
             </symbol>
+            <symbol id="i-bolt" viewBox="0 0 24 24">
+                <polygon points="13.5,1.5 4.5,13.5 11.2,13.5 9.8,22.5 19.5,10.2 12.8,10.2" fill="#ffd43b" stroke="#fff8d6" stroke-width="1.2" stroke-linejoin="round" />
+            </symbol>
             <symbol id="i-dlock" viewBox="0 0 24 24">
                 <polygon points="6,3 18,3 22.5,9 1.5,9" fill="#fff0a6" />
                 <polygon points="1.5,9 22.5,9 12,22.5" fill="#f59e0b" />
@@ -194,7 +197,7 @@
                     @foreach($terms as $index => $term)
                         <span>{{ trim($term) }}</span>
                         @if(!$loop->last)
-                            <svg class="ico" aria-hidden="true"><use href="#i-dlock" /></svg>
+                            <svg class="ico" aria-hidden="true"><use href="#i-bolt" /></svg>
                         @endif
                     @endforeach
                 </p>

@@ -80,7 +80,7 @@ class DatabaseSeeder extends Seeder
         if (GameRule::query()->count() === 0) {
             GameRule::query()->insert([
                 [
-                    'game_name' => 'Blackjack',
+                    'game_name' => 'BEJE CANE',
                     'game_badge' => 'BEJE',
                     'game_icon' => '♠',
                     'label_en' => 'Min Bet',
@@ -94,7 +94,7 @@ class DatabaseSeeder extends Seeder
                     'updated_at' => now(),
                 ],
                 [
-                    'game_name' => 'Blackjack',
+                    'game_name' => 'BEJE CANE',
                     'game_badge' => 'BEJE',
                     'game_icon' => '♠',
                     'label_en' => 'World Ban',
@@ -108,7 +108,7 @@ class DatabaseSeeder extends Seeder
                     'updated_at' => now(),
                 ],
                 [
-                    'game_name' => 'Blackjack',
+                    'game_name' => 'BEJE CANE',
                     'game_badge' => 'BEJE',
                     'game_icon' => '♠',
                     'label_en' => 'DC 3min Already Drop',
@@ -122,7 +122,7 @@ class DatabaseSeeder extends Seeder
                     'updated_at' => now(),
                 ],
                 [
-                    'game_name' => 'Blackjack',
+                    'game_name' => 'BEJE CANE',
                     'game_badge' => 'BEJE',
                     'game_icon' => '♠',
                     'label_en' => 'Bet Not Same',
@@ -136,7 +136,7 @@ class DatabaseSeeder extends Seeder
                     'updated_at' => now(),
                 ],
                 [
-                    'game_name' => 'Blackjack',
+                    'game_name' => 'BEJE CANE',
                     'game_badge' => 'BEJE',
                     'game_icon' => '♠',
                     'label_en' => 'Fake World',
@@ -150,15 +150,29 @@ class DatabaseSeeder extends Seeder
                     'updated_at' => now(),
                 ],
                 [
-                    'game_name' => 'Blackjack',
+                    'game_name' => 'BEJE CANE',
                     'game_badge' => 'BEJE',
                     'game_icon' => '♠',
-                    'label_en' => 'Hit Chand Different Place',
-                    'label_id' => 'Pukul Chand Tempat Berbeda',
+                    'label_en' => 'Hit Cane Different Place',
+                    'label_id' => 'Pukul Cane Tempat Berbeda',
                     'outcome_en' => 'Auto Lose',
                     'outcome_id' => 'Otomatis Kalah',
                     'outcome_type' => 'danger',
                     'sort_order' => 6,
+                    'is_active' => true,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ],
+                [
+                    'game_name' => 'BEJE CANE',
+                    'game_badge' => 'BEJE',
+                    'game_icon' => '♠',
+                    'label_en' => 'Max Gems 11',
+                    'label_id' => 'Maks Gems 11',
+                    'outcome_en' => 'COUNT',
+                    'outcome_id' => 'COUNT',
+                    'outcome_type' => 'pos',
+                    'sort_order' => 7,
                     'is_active' => true,
                     'created_at' => now(),
                     'updated_at' => now(),

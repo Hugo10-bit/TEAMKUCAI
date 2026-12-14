@@ -317,7 +317,7 @@
                         <div class="adm-row">
                             <div class="adm-field">
                                 <label>Nama Game</label>
-                                <input name="game_name" value="Blackjack" required>
+                                <input name="game_name" value="BEJE CANE" required>
                             </div>
                             <div class="adm-field">
                                 <label>Badge</label>
